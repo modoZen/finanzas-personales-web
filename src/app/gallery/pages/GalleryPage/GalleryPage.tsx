@@ -2,6 +2,8 @@ import type { FC } from 'react';
 import Button from '@/shared/components/Button/Button';
 import ErrorFallback from '@/shared/components/ErrorFallback/ErrorFallback';
 import ErrorMessage from '@/shared/components/ErrorMessage/ErrorMessage';
+import Fab from '@/shared/components/Fab/Fab';
+import IconButton from '@/shared/components/IconButton/IconButton';
 import Icon, { type IconName } from '@/shared/components/Icon/Icon';
 import Spinner from '@/shared/components/Spinner/Spinner';
 
@@ -170,6 +172,28 @@ const GalleryPage: FC = () => (
         <Button variant='danger' disabled>
           Eliminar
         </Button>
+      </div>
+    </section>
+
+    <section aria-labelledby='gallery-icon-button' className='flex flex-col gap-2'>
+      <h2 id='gallery-icon-button' className='text-heading'>
+        IconButton
+      </h2>
+      <div className='flex flex-wrap items-center gap-3'>
+        <IconButton icon='left' label='Mes anterior' />
+        <IconButton icon='right' label='Mes siguiente' />
+        <IconButton icon='close' label='Cerrar' />
+        <IconButton icon='close' label='Cerrar (deshabilitado)' disabled />
+      </div>
+    </section>
+
+    <section aria-labelledby='gallery-fab' className='flex flex-col gap-2'>
+      <h2 id='gallery-fab' className='text-heading'>
+        Fab
+      </h2>
+      <div className='flex flex-wrap items-center gap-3'>
+        <Fab />
+        <Fab disabled />
       </div>
     </section>
 

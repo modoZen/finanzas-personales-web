@@ -10,9 +10,9 @@ Cada grupo termina con `npm run lint`, `npm run test` y `npm run build` en verde
 
 ## 2. IconButton y Fab
 
-- [ ] 2.1 Crear `shared/components/IconButton/IconButton.tsx` (`icon`, `label` obligatorio como `aria-label`, 44 × 44, color `primary`) y su test; verificar el nombre accesible y que dispara `onClick`.
-- [ ] 2.2 Crear `shared/components/Fab/Fab.tsx` (`<button type="button">` de 56 px, `aria-label` por defecto «Registrar movimiento», `shadow-fab`) y su test; verificar la etiqueta por defecto, una etiqueta propia y `onClick`.
-- [ ] 2.3 Añadir a `GalleryPage` las secciones «IconButton» y «Fab» y actualizar su test; verificar con el test de la galería.
+- [x] 2.1 Crear `shared/components/IconButton/IconButton.tsx` (`icon`, `label` obligatorio como `aria-label`, 44 × 44, color `primary`) y su test; verificar el nombre accesible y que dispara `onClick`.
+- [x] 2.2 Crear `shared/components/Fab/Fab.tsx` (`<button type="button">` de 56 px, `aria-label` por defecto «Registrar movimiento», `shadow-fab`) y su test; verificar la etiqueta por defecto, una etiqueta propia y `onClick`.
+- [x] 2.3 Añadir a `GalleryPage` las secciones «IconButton» y «Fab» y actualizar su test; verificar con el test de la galería.
 
 ## 3. LoadingBar y Spinner
 

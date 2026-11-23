@@ -46,10 +46,19 @@ describe('GalleryPage', () => {
   it('exposes each section as a region named after its heading', () => {
     const region = renderGallery();
 
-    for (const name of ['Tokens', 'Icon', 'Button', 'Spinner', 'ErrorMessage', 'ErrorFallback']) {
+    for (const name of [
+      'Tokens',
+      'Icon',
+      'Button',
+      'IconButton',
+      'Fab',
+      'Spinner',
+      'ErrorMessage',
+      'ErrorFallback',
+    ]) {
       expect(region(name)).toBeInTheDocument();
     }
-    expect(screen.getAllByRole('region')).toHaveLength(6);
+    expect(screen.getAllByRole('region')).toHaveLength(8);
   });
 
   describe('tokens section', () => {
@@ -102,6 +111,27 @@ describe('GalleryPage', () => {
     expect(section.getAllByRole('button', { name: 'Cancelar' })).toHaveLength(2);
     expect(section.getByRole('button', { name: 'Guardando…' })).toBeDisabled();
     expect(section.getAllByRole('button', { name: 'Eliminar' })[1]).toBeDisabled();
+  });
+
+  it('shows the icon buttons by their labels, one of them disabled', () => {
+    const region = renderGallery();
+
+    const section = within(region('IconButton'));
+
+    for (const name of ['Mes anterior', 'Mes siguiente', 'Cerrar']) {
+      expect(section.getByRole('button', { name })).toBeInTheDocument();
+    }
+    expect(section.getByRole('button', { name: 'Cerrar (deshabilitado)' })).toBeDisabled();
+  });
+
+  it('shows the floating button, enabled and disabled', () => {
+    const region = renderGallery();
+
+    const buttons = within(region('Fab')).getAllByRole('button', { name: 'Registrar movimiento' });
+
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0]).toBeEnabled();
+    expect(buttons[1]).toBeDisabled();
   });
 
   it('shows the spinner with its default label', () => {
