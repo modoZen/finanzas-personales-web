@@ -4,9 +4,9 @@ Cada grupo termina con `npm run lint`, `npm run test` y `npm run build` en verde
 
 ## 1. Icon y Button
 
-- [ ] 1.1 Crear `shared/components/Icon/Icon.tsx` con los íconos `plus`, `close`, `left`, `right`, `alert` y `list` (SVG inline, `aria-hidden`, `currentColor`) y su test; verificar que cada nombre dibuja un SVG oculto a las tecnologías de apoyo y que `className` llega al SVG.
-- [ ] 1.2 Crear `shared/components/Button/Button.tsx` con las variantes `primary` (por defecto), `secondary`, `ghost` y `danger`, `icon?`, `type="button"` por defecto, tokens (`text-body-strong`, `rounded-pill`, `shadow-fab`, foco y deshabilitado) y su test; verificar variante por defecto, no envío de formulario, ícono oculto, y que un botón deshabilitado no ejecuta `onClick`.
-- [ ] 1.3 Añadir a `GalleryPage` las secciones «Icon» (los seis íconos, cada uno con su nombre) y «Button» (las 4 variantes, con ícono y deshabilitado), una región por componente, y actualizar su test; verificar que cada sección es una región con su encabezado y que la de «Icon» muestra seis íconos con su nombre.
+- [x] 1.1 Crear `shared/components/Icon/Icon.tsx` con los íconos `plus`, `close`, `left`, `right`, `alert` y `list` (SVG inline, `aria-hidden`, `currentColor`) y su test; verificar que cada nombre dibuja un SVG oculto a las tecnologías de apoyo y que `className` llega al SVG.
+- [x] 1.2 Crear `shared/components/Button/Button.tsx` con las variantes `primary` (por defecto), `secondary`, `ghost` y `danger`, `icon?`, `type="button"` por defecto, tokens (`text-body-strong`, `rounded-pill`, `shadow-fab`, foco y deshabilitado) y su test; verificar variante por defecto, no envío de formulario, ícono oculto, y que un botón deshabilitado no ejecuta `onClick`.
+- [x] 1.3 Añadir a `GalleryPage` las secciones «Icon» (los seis íconos, cada uno con su nombre) y «Button» (las 4 variantes, con ícono y deshabilitado), una región por componente, y actualizar su test; verificar que cada sección es una región con su encabezado y que la de «Icon» muestra seis íconos con su nombre.
 
 ## 2. IconButton y Fab
 

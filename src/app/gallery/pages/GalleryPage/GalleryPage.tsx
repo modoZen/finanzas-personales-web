@@ -1,6 +1,8 @@
 import type { FC } from 'react';
+import Button from '@/shared/components/Button/Button';
 import ErrorFallback from '@/shared/components/ErrorFallback/ErrorFallback';
 import ErrorMessage from '@/shared/components/ErrorMessage/ErrorMessage';
+import Icon, { type IconName } from '@/shared/components/Icon/Icon';
 import Spinner from '@/shared/components/Spinner/Spinner';
 
 // Classes are written out in full: Tailwind only generates the ones it finds as literal text.
@@ -51,6 +53,15 @@ const shadowTokens = [
   { name: 'fab', className: 'shadow-fab' },
   { name: 'modal', className: 'shadow-modal' },
 ] as const;
+
+const iconNames = [
+  'plus',
+  'close',
+  'left',
+  'right',
+  'alert',
+  'list',
+] as const satisfies readonly IconName[];
 
 const GalleryPage: FC = () => (
   <div className='flex flex-col gap-10 text-ink'>
@@ -112,6 +123,53 @@ const GalleryPage: FC = () => (
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby='gallery-icon' className='flex flex-col gap-2'>
+      <h2 id='gallery-icon' className='text-heading'>
+        Icon
+      </h2>
+      <ul className='flex flex-wrap gap-6'>
+        {iconNames.map((name) => (
+          <li key={name} className='flex flex-col items-center gap-1'>
+            <Icon name={name} className='text-ink' />
+            <span className='text-caption'>{name}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby='gallery-button' className='flex flex-col gap-4'>
+      <h2 id='gallery-button' className='text-heading'>
+        Button
+      </h2>
+      <div className='flex flex-wrap items-center gap-3'>
+        <Button variant='primary'>Guardar</Button>
+        <Button variant='secondary'>Cancelar</Button>
+        <Button variant='ghost'>Ver detalle</Button>
+        <Button variant='danger'>Eliminar</Button>
+      </div>
+      <div className='flex flex-wrap items-center gap-3'>
+        <Button icon='plus'>Registrar movimiento</Button>
+        <Button variant='secondary' icon='left'>
+          Mes anterior
+        </Button>
+        <Button variant='secondary' icon='right'>
+          Mes siguiente
+        </Button>
+      </div>
+      <div className='flex flex-wrap items-center gap-3'>
+        <Button disabled>Guardando…</Button>
+        <Button variant='secondary' disabled>
+          Cancelar
+        </Button>
+        <Button variant='ghost' disabled>
+          Ver detalle
+        </Button>
+        <Button variant='danger' disabled>
+          Eliminar
+        </Button>
       </div>
     </section>
 

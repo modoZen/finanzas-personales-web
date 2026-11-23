@@ -46,10 +46,10 @@ describe('GalleryPage', () => {
   it('exposes each section as a region named after its heading', () => {
     const region = renderGallery();
 
-    for (const name of ['Tokens', 'Spinner', 'ErrorMessage', 'ErrorFallback']) {
+    for (const name of ['Tokens', 'Icon', 'Button', 'Spinner', 'ErrorMessage', 'ErrorFallback']) {
       expect(region(name)).toBeInTheDocument();
     }
-    expect(screen.getAllByRole('region')).toHaveLength(4);
+    expect(screen.getAllByRole('region')).toHaveLength(6);
   });
 
   describe('tokens section', () => {
@@ -78,6 +78,30 @@ describe('GalleryPage', () => {
       expect(within(tokens).getByText('rounded-pill')).toBeInTheDocument();
       expect(within(tokens).getByText('shadow-fab')).toBeInTheDocument();
     });
+  });
+
+  it('shows each icon with its name', () => {
+    const region = renderGallery();
+
+    const section = within(region('Icon'));
+
+    expect(section.getAllByRole('listitem')).toHaveLength(6);
+    for (const name of ['plus', 'close', 'left', 'right', 'alert', 'list']) {
+      expect(section.getByText(name)).toBeInTheDocument();
+    }
+  });
+
+  it('shows the four button variants, with an icon and disabled', () => {
+    const region = renderGallery();
+
+    const section = within(region('Button'));
+
+    for (const name of ['Guardar', 'Ver detalle', 'Eliminar', 'Registrar movimiento']) {
+      expect(section.getAllByRole('button', { name }).length).toBeGreaterThan(0);
+    }
+    expect(section.getAllByRole('button', { name: 'Cancelar' })).toHaveLength(2);
+    expect(section.getByRole('button', { name: 'Guardando…' })).toBeDisabled();
+    expect(section.getAllByRole('button', { name: 'Eliminar' })[1]).toBeDisabled();
   });
 
   it('shows the spinner with its default label', () => {
