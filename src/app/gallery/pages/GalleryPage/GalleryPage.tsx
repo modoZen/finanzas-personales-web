@@ -5,6 +5,7 @@ import ErrorMessage from '@/shared/components/ErrorMessage/ErrorMessage';
 import Fab from '@/shared/components/Fab/Fab';
 import IconButton from '@/shared/components/IconButton/IconButton';
 import Icon, { type IconName } from '@/shared/components/Icon/Icon';
+import LoadingBar from '@/shared/components/LoadingBar/LoadingBar';
 import Spinner from '@/shared/components/Spinner/Spinner';
 
 // Classes are written out in full: Tailwind only generates the ones it finds as literal text.
@@ -202,6 +203,13 @@ const GalleryPage: FC = () => (
         Spinner
       </h2>
       <Spinner />
+    </section>
+
+    <section aria-labelledby='gallery-loading-bar' className='flex flex-col gap-2'>
+      <h2 id='gallery-loading-bar' className='text-heading'>
+        LoadingBar
+      </h2>
+      <LoadingBar />
     </section>
 
     <section aria-labelledby='gallery-error-message' className='flex flex-col gap-2'>

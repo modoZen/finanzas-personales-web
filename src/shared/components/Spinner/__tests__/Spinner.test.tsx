@@ -30,6 +30,15 @@ describe('Spinner', () => {
     expect(ring).toHaveClass('animate-spin', 'motion-reduce:animate-none');
   });
 
+  it('draws the ring with the primary tokens', () => {
+    const { container } = render(<Spinner />);
+
+    expect(container.querySelector('[aria-hidden="true"]')).toHaveClass(
+      'border-primary-tint',
+      'border-t-primary',
+    );
+  });
+
   it('centers the ring in its container', () => {
     render(<Spinner />);
 

@@ -58,7 +58,7 @@ describe('GalleryPage', () => {
     ]) {
       expect(region(name)).toBeInTheDocument();
     }
-    expect(screen.getAllByRole('region')).toHaveLength(8);
+    expect(screen.getAllByRole('region')).toHaveLength(9);
   });
 
   describe('tokens section', () => {
@@ -138,6 +138,14 @@ describe('GalleryPage', () => {
     const region = renderGallery();
 
     expect(within(region('Spinner')).getByRole('status')).toHaveTextContent('Cargando…');
+  });
+
+  it('shows the loading bar with its default label', () => {
+    const region = renderGallery();
+
+    expect(
+      within(region('LoadingBar')).getByRole('progressbar', { name: 'Cargando' }),
+    ).toBeInTheDocument();
   });
 
   it('shows the error message with the default title and with a custom one', () => {

@@ -63,4 +63,16 @@
   --shadow-raised: 0 1px 3px rgba(15, 42, 67, 0.08);
   --shadow-fab: 0 8px 20px rgba(3, 105, 161, 0.35);
   --shadow-modal: 0 24px 48px rgba(15, 42, 67, 0.25);
+
+  /* Animations */
+  --animate-loading-slide: loading-slide 1.1s ease-in-out infinite;
+
+  @keyframes loading-slide {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(286%);
+    }
+  }
 }

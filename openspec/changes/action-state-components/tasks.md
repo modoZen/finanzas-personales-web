@@ -16,9 +16,9 @@ Cada grupo termina con `npm run lint`, `npm run test` y `npm run build` en verde
 
 ## 3. LoadingBar y Spinner
 
-- [ ] 3.1 Crear `shared/components/LoadingBar/LoadingBar.tsx` (`active`, `label`, `role="progressbar"`, riel `primary-soft` y segmento `primary`, fija y atenuada con `motion-reduce`) y su test; resolver el `@keyframes` dentro de `@theme` o con una utilidad nativa, y detenerse y consultar si exigiera CSS global (regla 23). Verificar la etiqueta por defecto, que con `active={false}` no se renderiza nada y que las clases de movimiento reducido están presentes.
-- [ ] 3.2 Migrar `Spinner` a tokens (`border-primary-tint`, `border-t-primary`) sin cambiar su comportamiento; verificar que los tests existentes pasan sin cambios de contenido y que no queda ninguna clase de la paleta por defecto en el archivo.
-- [ ] 3.3 Añadir a `GalleryPage` la sección «LoadingBar» y mantener «Spinner» (ya migrado); verificar con el test de la galería.
+- [x] 3.1 Crear `shared/components/LoadingBar/LoadingBar.tsx` (`active`, `label`, `role="progressbar"`, riel `primary-soft` y segmento `primary`, fija y atenuada con `motion-reduce`) y su test; resolver el `@keyframes` dentro de `@theme` o con una utilidad nativa, y detenerse y consultar si exigiera CSS global (regla 23). Verificar la etiqueta por defecto, que con `active={false}` no se renderiza nada y que las clases de movimiento reducido están presentes.
+- [x] 3.2 Migrar `Spinner` a tokens (`border-primary-tint`, `border-t-primary`) sin cambiar su comportamiento; verificar que los tests existentes pasan sin cambios de contenido y que no queda ninguna clase de la paleta por defecto en el archivo.
+- [x] 3.3 Añadir a `GalleryPage` la sección «LoadingBar» y mantener «Spinner» (ya migrado); verificar con el test de la galería.
 
 ## 4. ErrorNotice y EmptyState
 
