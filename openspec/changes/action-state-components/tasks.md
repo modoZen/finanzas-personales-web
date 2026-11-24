@@ -35,12 +35,12 @@ Cada grupo termina con `npm run lint`, `npm run test` y `npm run build` en verde
 
 ## 6. Logo, galería y cierre
 
-- [ ] 6.1 Crear `shared/components/Logo/Logo.tsx` (símbolo SVG oculto, nombre «Yupana», `tagline`, `showName`, `role="img"` con `aria-label="Yupana"` cuando no hay nombre) y su test; verificar marca completa, con leyenda y solo el símbolo.
-- [ ] 6.2 Añadir a `GalleryPage` la sección «Logo» (completa, con leyenda y solo el símbolo) y actualizar su test; verificar con el test de la galería.
-- [ ] 6.3 Revisar toda la galería en el navegador frente al DS «Yupana»: foco con teclado, estados deshabilitados, movimiento reducido y aspecto; informar de lo que no se pudo comprobar.
-- [ ] 6.4 Comprobar que el build de producción no incluye el código de la galería ni los textos nuevos de la galería (`grep` sobre `dist/`), como exige la spec `dev-gallery` (el build de contraste necesita `NODE_ENV=development`).
-- [ ] 6.5 Buscar con `grep` las clases de la paleta por defecto de Tailwind (`sky-`, `slate-`, `red-`, `text-white`…) en `src/` fuera de los tests y verificar que solo quedan en `RootLayout` y en `app/example/` (`ExamplePage`, `ExampleDetailPage`, `PostForm`); cualquier otro archivo con esas clases se migra o se consulta antes de cerrar.
-- [ ] 6.6 Verificar que el change respeta `docs/architecture.md` y `docs/conventions.md` y confirmar si el change tomó alguna decisión de estructura; si la tomó, actualizar `docs/architecture.md` y verificarlo releyéndolo, y si no, dejarlo anotado en el informe de verificación.
+- [x] 6.1 Crear `shared/components/Logo/Logo.tsx` (símbolo SVG oculto, nombre «Yupana», `tagline`, `showName`, `role="img"` con `aria-label="Yupana"` cuando no hay nombre) y su test; verificar marca completa, con leyenda y solo el símbolo.
+- [x] 6.2 Añadir a `GalleryPage` la sección «Logo» (completa, con leyenda y solo el símbolo) y actualizar su test; verificar con el test de la galería.
+- [x] 6.3 Revisar toda la galería en el navegador frente al DS «Yupana»: foco con teclado, estados deshabilitados, movimiento reducido y aspecto; informar de lo que no se pudo comprobar.
+- [x] 6.4 Comprobar que el build de producción no incluye el código de la galería ni los textos nuevos de la galería (`grep` sobre `dist/`), como exige la spec `dev-gallery` (el build de contraste necesita `NODE_ENV=development`).
+- [x] 6.5 Buscar con `grep` las clases de la paleta por defecto de Tailwind (`sky-`, `slate-`, `red-`, `text-white`…) en `src/` fuera de los tests y verificar que solo quedan en `RootLayout` y en `app/example/` (`ExamplePage`, `ExampleDetailPage`, `PostForm`); cualquier otro archivo con esas clases se migra o se consulta antes de cerrar.
+- [x] 6.6 Verificar que el change respeta `docs/architecture.md` y `docs/conventions.md` y confirmar si el change tomó alguna decisión de estructura; si la tomó, actualizar `docs/architecture.md` y verificarlo releyéndolo, y si no, dejarlo anotado en el informe de verificación.
 
 ## Workflow follow-up
 

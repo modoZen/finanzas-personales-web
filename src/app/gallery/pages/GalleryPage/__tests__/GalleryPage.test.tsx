@@ -48,6 +48,7 @@ describe('GalleryPage', () => {
 
     for (const name of [
       'Tokens',
+      'Logo',
       'Icon',
       'Button',
       'IconButton',
@@ -60,7 +61,7 @@ describe('GalleryPage', () => {
     ]) {
       expect(region(name)).toBeInTheDocument();
     }
-    expect(screen.getAllByRole('region')).toHaveLength(10);
+    expect(screen.getAllByRole('region')).toHaveLength(11);
   });
 
   describe('tokens section', () => {
@@ -89,6 +90,16 @@ describe('GalleryPage', () => {
       expect(within(tokens).getByText('rounded-pill')).toBeInTheDocument();
       expect(within(tokens).getByText('shadow-fab')).toBeInTheDocument();
     });
+  });
+
+  it('shows the logo in full, with the tagline and as the symbol alone', () => {
+    const region = renderGallery();
+
+    const section = within(region('Logo'));
+
+    expect(section.getAllByText('Yupana')).toHaveLength(2);
+    expect(section.getByText('finanzas personales')).toBeInTheDocument();
+    expect(section.getByRole('img', { name: 'Yupana' })).toBeInTheDocument();
   });
 
   it('shows each icon with its name', () => {

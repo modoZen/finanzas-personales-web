@@ -158,8 +158,11 @@ mappers/__tests__/transaction.mapper.test.ts
     `index.css` es la fuente de verdad. Los componentes usan las utilidades de esos tokens
     (`bg-surface`, `text-ink`, `rounded-xl`); la paleta por defecto de Tailwind se conserva solo
     hasta que los componentes existentes se migren, y el código nuevo no la usa. El espaciado es la
-    escala nativa de Tailwind. Si aparece otro CSS global (un reset, animaciones), se separa en
-    `styles/` con su propio change, que actualiza este documento.
+    escala nativa de Tailwind. Las animaciones de componente son tokens más: se declaran en `@theme`
+    como `--animate-*`, con su `@keyframes` dentro del mismo bloque (`animate-loading-slide`). Son
+    opcionales, porque Tailwind solo emite su CSS si alguien usa la utilidad. `styles/` queda para
+    el CSS global que se aplica sin que nadie lo pida (un reset, estilos base): si aparece, se
+    separa en `styles/` con su propio change, que actualiza este documento.
 
 ## Decisiones abiertas
 

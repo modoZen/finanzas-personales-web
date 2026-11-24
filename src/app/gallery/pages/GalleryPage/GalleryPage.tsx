@@ -6,6 +6,7 @@ import ErrorNotice from '@/shared/components/ErrorNotice/ErrorNotice';
 import Fab from '@/shared/components/Fab/Fab';
 import IconButton from '@/shared/components/IconButton/IconButton';
 import Icon, { type IconName } from '@/shared/components/Icon/Icon';
+import Logo from '@/shared/components/Logo/Logo';
 import LoadingBar from '@/shared/components/LoadingBar/LoadingBar';
 import Spinner from '@/shared/components/Spinner/Spinner';
 
@@ -127,6 +128,17 @@ const GalleryPage: FC = () => (
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby='gallery-logo' className='flex flex-col gap-2'>
+      <h2 id='gallery-logo' className='text-heading'>
+        Logo
+      </h2>
+      <div className='flex flex-wrap items-center gap-6'>
+        <Logo />
+        <Logo tagline />
+        <Logo showName={false} />
       </div>
     </section>
 
