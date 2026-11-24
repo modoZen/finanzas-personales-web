@@ -29,9 +29,9 @@ Cada grupo termina con `npm run lint`, `npm run test` y `npm run build` en verde
 
 ## 5. ErrorFallback y NotFoundPage
 
-- [ ] 5.1 Sustituir el `<button>` de `ErrorFallback` (que ya usa `ErrorNotice` desde la 4.2) por un `Button` primary «Recargar página», pasado como `action`, que recarga con `window.location.reload`; verificar que su test existente sigue pasando (alerta con el mensaje, un único botón, recarga una vez) y que `App.test.tsx` también.
-- [ ] 5.2 Migrar `NotFoundPage` a tokens (`text-title`, `text-ink-muted`, `Link` con `text-primary underline hover:text-primary-hover`) sin cambiar su estructura ni sus textos; verificar que su test existente pasa y que no queda ninguna clase de la paleta por defecto en el archivo.
-- [ ] 5.3 Comprobar que la galería muestra `ErrorFallback` con el nuevo aspecto; verificar con el test de la galería y revisando `/gallery` en el navegador (anotar lo que no se pudo ver).
+- [x] 5.1 Sustituir el `<button>` de `ErrorFallback` (que ya usa `ErrorNotice` desde la 4.2) por un `Button` primary «Recargar página», pasado como `action`, que recarga con `window.location.reload`; verificar que su test existente sigue pasando (alerta con el mensaje, un único botón, recarga una vez) y que `App.test.tsx` también.
+- [x] 5.2 Migrar `NotFoundPage` a tokens (`text-title`, `text-ink-muted`, `Link` con `text-primary underline hover:text-primary-hover`) sin cambiar su estructura ni sus textos; verificar que su test existente pasa y que no queda ninguna clase de la paleta por defecto en el archivo.
+- [x] 5.3 Comprobar que la galería muestra `ErrorFallback` con el nuevo aspecto; verificar con el test de la galería y revisando `/gallery` en el navegador (anotar lo que no se pudo ver).
 
 ## 6. Logo, galería y cierre
 

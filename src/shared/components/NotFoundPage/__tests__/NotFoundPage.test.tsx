@@ -29,4 +29,13 @@ describe('NotFoundPage', () => {
     expect(screen.getByRole('link', { name: 'Ir al listado' })).toHaveAttribute('href', '/example');
     expect(screen.queryByText('Página no encontrada')).not.toBeInTheDocument();
   });
+
+  it('colors the link as something that can be tapped', () => {
+    renderWithRouter(<NotFoundPage />);
+
+    expect(screen.getByRole('link', { name: 'Volver al inicio' })).toHaveClass(
+      'text-primary',
+      'hover:text-primary-hover',
+    );
+  });
 });

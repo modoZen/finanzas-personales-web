@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import Button from '../Button/Button';
 import ErrorNotice from '../ErrorNotice/ErrorNotice';
 
 const reloadPage = (): void => {
@@ -6,19 +7,11 @@ const reloadPage = (): void => {
 };
 
 const ErrorFallback: FC = () => (
-  <div className='flex flex-col items-start gap-4'>
-    <ErrorNotice
-      title='Algo salió mal'
-      message='Ocurrió un error al mostrar esta página. Recarga la página para volver a intentarlo.'
-    />
-    <button
-      type='button'
-      onClick={reloadPage}
-      className='rounded-md bg-sky-600 px-4 py-2 font-semibold text-white hover:bg-sky-700'
-    >
-      Recargar página
-    </button>
-  </div>
+  <ErrorNotice
+    title='Algo salió mal'
+    message='Ocurrió un error al mostrar esta página. Recarga la página para volver a intentarlo.'
+    action={<Button onClick={reloadPage}>Recargar página</Button>}
+  />
 );
 
 export default ErrorFallback;

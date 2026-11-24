@@ -14,10 +14,10 @@ const NotFoundPage: FC<NotFoundPageProps> = ({
   linkLabel = 'Volver al inicio',
   linkTo = '/',
 }) => (
-  <section className='flex flex-col items-center gap-4 py-16 text-center'>
-    <h1 className='text-3xl font-bold'>{title}</h1>
-    <p className='text-slate-600'>{message}</p>
-    <Link to={linkTo} className='text-sky-600 underline hover:text-sky-700'>
+  <section className='flex flex-col items-center gap-4 py-16 text-center text-ink'>
+    <h1 className='text-title'>{title}</h1>
+    <p className='text-body text-ink-muted'>{message}</p>
+    <Link to={linkTo} className='text-body text-primary underline hover:text-primary-hover'>
       {linkLabel}
     </Link>
   </section>
