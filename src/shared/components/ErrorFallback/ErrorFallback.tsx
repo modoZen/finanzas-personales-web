@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import ErrorMessage from '../ErrorMessage/ErrorMessage';
+import ErrorNotice from '../ErrorNotice/ErrorNotice';
 
 const reloadPage = (): void => {
   window.location.reload();
@@ -7,7 +7,10 @@ const reloadPage = (): void => {
 
 const ErrorFallback: FC = () => (
   <div className='flex flex-col items-start gap-4'>
-    <ErrorMessage message='Ocurrió un error al mostrar esta página. Recarga la página para volver a intentarlo.' />
+    <ErrorNotice
+      title='Algo salió mal'
+      message='Ocurrió un error al mostrar esta página. Recarga la página para volver a intentarlo.'
+    />
     <button
       type='button'
       onClick={reloadPage}

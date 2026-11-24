@@ -1,7 +1,8 @@
 import type { FC } from 'react';
 import Button from '@/shared/components/Button/Button';
 import ErrorFallback from '@/shared/components/ErrorFallback/ErrorFallback';
-import ErrorMessage from '@/shared/components/ErrorMessage/ErrorMessage';
+import EmptyState from '@/shared/components/EmptyState/EmptyState';
+import ErrorNotice from '@/shared/components/ErrorNotice/ErrorNotice';
 import Fab from '@/shared/components/Fab/Fab';
 import IconButton from '@/shared/components/IconButton/IconButton';
 import Icon, { type IconName } from '@/shared/components/Icon/Icon';
@@ -212,12 +213,29 @@ const GalleryPage: FC = () => (
       <LoadingBar />
     </section>
 
-    <section aria-labelledby='gallery-error-message' className='flex flex-col gap-2'>
-      <h2 id='gallery-error-message' className='text-heading'>
-        ErrorMessage
+    <section aria-labelledby='gallery-empty-state' className='flex flex-col gap-4'>
+      <h2 id='gallery-empty-state' className='text-heading'>
+        EmptyState
       </h2>
-      <ErrorMessage message='No se pudieron cargar los movimientos.' />
-      <ErrorMessage title='No se pudo guardar' message='Revisa tu conexión e inténtalo de nuevo.' />
+      <EmptyState
+        title='Aún no hay movimientos en noviembre'
+        text='Registra tu primer ingreso o gasto y aquí verás cómo se mueve tu caja.'
+        action={<Button icon='plus'>Registrar movimiento</Button>}
+      />
+      <EmptyState title='Sin datos' />
+    </section>
+
+    <section aria-labelledby='gallery-error-notice' className='flex flex-col gap-4'>
+      <h2 id='gallery-error-notice' className='text-heading'>
+        ErrorNotice
+      </h2>
+      <ErrorNotice title='Algo salió mal' />
+      <ErrorNotice title='No se pudo guardar' message='Revisa tu conexión e inténtalo otra vez.' />
+      <ErrorNotice
+        title='No se pudieron cargar los movimientos'
+        message='Revisa tu conexión e inténtalo otra vez.'
+        action={<Button variant='secondary'>Reintentar</Button>}
+      />
     </section>
 
     <section aria-labelledby='gallery-error-fallback' className='flex flex-col gap-2'>

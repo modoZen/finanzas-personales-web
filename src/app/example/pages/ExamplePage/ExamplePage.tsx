@@ -1,6 +1,6 @@
 import { useState, type FC } from 'react';
 import { generatePath, Link } from 'react-router';
-import ErrorMessage from '@/shared/components/ErrorMessage/ErrorMessage';
+import ErrorNotice from '@/shared/components/ErrorNotice/ErrorNotice';
 import Spinner from '@/shared/components/Spinner/Spinner';
 import PostForm from '../../components/PostForm/PostForm';
 import type { Post } from '../../domain/post';
@@ -31,7 +31,7 @@ const ExamplePage: FC = () => {
     <section className='flex flex-col gap-4'>
       <h1 className='text-2xl font-bold'>Ejemplo</h1>
       {isPending && <Spinner />}
-      {isError && <ErrorMessage message='No se pudieron cargar los posts.' />}
+      {isError && <ErrorNotice title='Algo salió mal' message='No se pudieron cargar los posts.' />}
       {posts && (
         <ul className='flex flex-col gap-2'>
           {posts.map((post) => (
@@ -64,7 +64,9 @@ const ExamplePage: FC = () => {
             aparece en la lista.
           </p>
         )}
-        {createPost.isError && <ErrorMessage message='No se pudo crear el post.' />}
+        {createPost.isError && (
+          <ErrorNotice title='Algo salió mal' message='No se pudo crear el post.' />
+        )}
       </div>
     </section>
   );

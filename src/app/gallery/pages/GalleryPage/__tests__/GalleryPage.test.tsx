@@ -53,12 +53,14 @@ describe('GalleryPage', () => {
       'IconButton',
       'Fab',
       'Spinner',
-      'ErrorMessage',
+      'LoadingBar',
+      'EmptyState',
+      'ErrorNotice',
       'ErrorFallback',
     ]) {
       expect(region(name)).toBeInTheDocument();
     }
-    expect(screen.getAllByRole('region')).toHaveLength(9);
+    expect(screen.getAllByRole('region')).toHaveLength(10);
   });
 
   describe('tokens section', () => {
@@ -148,14 +150,25 @@ describe('GalleryPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('shows the error message with the default title and with a custom one', () => {
+  it('shows the empty state complete and with only a title', () => {
     const region = renderGallery();
 
-    const alerts = within(region('ErrorMessage')).getAllByRole('alert');
+    const section = within(region('EmptyState'));
 
-    expect(alerts).toHaveLength(2);
+    expect(section.getAllByRole('heading', { level: 3 })).toHaveLength(2);
+    expect(section.getByRole('button', { name: 'Registrar movimiento' })).toBeInTheDocument();
+  });
+
+  it('shows the error notice with only a title, with a message and with an action', () => {
+    const region = renderGallery();
+
+    const section = within(region('ErrorNotice'));
+    const alerts = section.getAllByRole('alert');
+
+    expect(alerts).toHaveLength(3);
     expect(alerts[0]).toHaveTextContent('Algo salió mal');
     expect(alerts[1]).toHaveTextContent('No se pudo guardar');
+    expect(within(alerts[2]).getByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
   });
 
   it('shows the page failure notice with its reload button', () => {

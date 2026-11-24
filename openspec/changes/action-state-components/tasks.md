@@ -22,10 +22,10 @@ Cada grupo termina con `npm run lint`, `npm run test` y `npm run build` en verde
 
 ## 4. ErrorNotice y EmptyState
 
-- [ ] 4.1 Renombrar `ErrorMessage` a `ErrorNotice` (carpeta, archivo y test) con la API `title` obligatorio, `message?`, `action?`, `role="alert"`, ícono `alert` y tokens; verificar los casos: título y mensaje, solo título, acción operable.
-- [ ] 4.2 Adaptar todos los consumidores (`ExamplePage` x2, `ExampleDetailPage` y `ErrorFallback`: import y props, con `title` obligatorio, `title="Algo salió mal"` y el mismo `message`), de modo que el grupo compile tras el renombrado de la 4.1; `ErrorFallback` conserva por ahora su `<button>` actual, que la 5.1 sustituye. Verificar que los tests de esas páginas y el de `ErrorFallback` pasan, que `npm run build` compila y que `grep -r ErrorMessage src` devuelve cero resultados, sin excepción.
-- [ ] 4.3 Crear `shared/components/EmptyState/EmptyState.tsx` (título en `h3`, `text?`, `action?`, `icon` con `list` por defecto, ícono decorativo) y su test; verificar título solo, título con texto y acción operable, e ícono oculto.
-- [ ] 4.4 Actualizar `GalleryPage`: la sección «ErrorMessage» pasa a «ErrorNotice» (solo título, título y mensaje, con acción) y se añade «EmptyState»; actualizar su test; verificar con el test de la galería.
+- [x] 4.1 Renombrar `ErrorMessage` a `ErrorNotice` (carpeta, archivo y test) con la API `title` obligatorio, `message?`, `action?`, `role="alert"`, ícono `alert` y tokens; verificar los casos: título y mensaje, solo título, acción operable.
+- [x] 4.2 Adaptar todos los consumidores (`ExamplePage` x2, `ExampleDetailPage` y `ErrorFallback`: import y props, con `title` obligatorio, `title="Algo salió mal"` y el mismo `message`), de modo que el grupo compile tras el renombrado de la 4.1; `ErrorFallback` conserva por ahora su `<button>` actual, que la 5.1 sustituye. Verificar que los tests de esas páginas y el de `ErrorFallback` pasan, que `npm run build` compila y que `grep -r ErrorMessage src` devuelve cero resultados, sin excepción.
+- [x] 4.3 Crear `shared/components/EmptyState/EmptyState.tsx` (título en `h3`, `text?`, `action?`, `icon` con `list` por defecto, ícono decorativo) y su test; verificar título solo, título con texto y acción operable, e ícono oculto.
+- [x] 4.4 Actualizar `GalleryPage`: la sección «ErrorMessage» pasa a «ErrorNotice» (solo título, título y mensaje, con acción) y se añade «EmptyState»; actualizar su test; verificar con el test de la galería.
 
 ## 5. ErrorFallback y NotFoundPage
 
