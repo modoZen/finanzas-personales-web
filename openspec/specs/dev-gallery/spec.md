@@ -45,11 +45,23 @@ La galería SHALL tener una sección por cada componente compartido que ya exist
 
 #### Scenario: Una sección por componente
 - **WHEN** el usuario abre la galería
-- **THEN** hay una sección con encabezado para el indicador de carga, para el mensaje de error y para el aviso de fallo de página
+- **THEN** hay una sección con encabezado para la marca, los íconos, el botón, el botón de ícono, el botón flotante, el indicador de carga, la barra de carga, el estado vacío, el aviso de error y el aviso de fallo de página
+
+#### Scenario: Íconos disponibles
+- **WHEN** el usuario abre la galería
+- **THEN** la sección de íconos muestra cada ícono disponible con su nombre
+
+#### Scenario: Variantes del botón
+- **WHEN** el usuario abre la galería
+- **THEN** la sección del botón muestra las cuatro variantes, con ícono y deshabilitada
 
 #### Scenario: Variantes del mensaje de error
 - **WHEN** el usuario abre la galería
-- **THEN** la sección del mensaje de error muestra el mensaje con el título por defecto y con un título propio
+- **THEN** la sección del aviso de error muestra el aviso solo con título, con título y mensaje, y con una acción
+
+#### Scenario: Variantes de la marca
+- **WHEN** el usuario abre la galería
+- **THEN** la sección de la marca muestra la marca completa, con leyenda y solo el símbolo
 
 #### Scenario: Sin peticiones de red
 - **WHEN** el usuario abre la galería
