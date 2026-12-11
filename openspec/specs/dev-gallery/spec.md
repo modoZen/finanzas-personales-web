@@ -45,11 +45,11 @@ La galería SHALL tener una sección por cada componente compartido que ya exist
 
 #### Scenario: Una sección por componente
 - **WHEN** el usuario abre la galería
-- **THEN** hay una sección con encabezado para la marca, los íconos, el botón, el botón de ícono, el botón flotante, el indicador de carga, la barra de carga, el estado vacío, el aviso de error y el aviso de fallo de página
+- **THEN** hay una sección con encabezado para la marca, los íconos, el botón, el botón de ícono, el botón flotante, el indicador de carga, la barra de carga, el estado vacío, el aviso de error, el aviso de fallo de página, el campo de texto, el campo de monto, el campo de selección y el selector segmentado
 
 #### Scenario: Íconos disponibles
 - **WHEN** el usuario abre la galería
-- **THEN** la sección de íconos muestra cada ícono disponible con su nombre
+- **THEN** la sección de íconos muestra cada ícono disponible con su nombre, incluido el chevron hacia abajo
 
 #### Scenario: Variantes del botón
 - **WHEN** el usuario abre la galería
@@ -62,6 +62,14 @@ La galería SHALL tener una sección por cada componente compartido que ya exist
 #### Scenario: Variantes de la marca
 - **WHEN** el usuario abre la galería
 - **THEN** la sección de la marca muestra la marca completa, con leyenda y solo el símbolo
+
+#### Scenario: Estados de los campos
+- **WHEN** el usuario abre la galería
+- **THEN** las secciones del campo de texto, del campo de monto y del campo de selección muestran cada campo normal, con ayuda, con error y deshabilitado; la del campo de texto muestra además un campo de fecha
+
+#### Scenario: Estados del selector segmentado
+- **WHEN** el usuario abre la galería
+- **THEN** la sección del selector segmentado lo muestra con una opción elegida y deshabilitado
 
 #### Scenario: Sin peticiones de red
 - **WHEN** el usuario abre la galería
