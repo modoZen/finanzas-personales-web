@@ -14,7 +14,7 @@ Los formularios de la aplicación necesitan campos con la apariencia del Design 
 - Un componente interno, `Field`, que da a `TextField`, `AmountField` y `SelectField` la etiqueta, la ayuda, el error y los ids con su `aria-describedby`. `SegmentedControl` no lo usa: su etiqueta es la `legend`.
 - Los cuatro componentes funcionan con `register` de react-hook-form sin `Controller`.
 - Desviación del DS: el mensaje de error del campo **no** lleva `role="alert"`, que el README de `TextField` sí pide. Se asocia al control con `aria-describedby` y el control lleva `aria-invalid="true"`. El error reemplaza a la ayuda. `role="alert"` queda para `ErrorNotice`.
-- Un ícono nuevo en `Icon`: `down` (chevron hacia abajo), que necesita `SelectField`.
+- Un ícono nuevo en `Icon`: `chevron-down` (chevron hacia abajo), que necesita `SelectField`. El nombre `down` queda reservado para la flecha del DS, que llega con `TypeIcon`.
 - La galería suma una sección por cada componente público nuevo, con sus estados.
 
 Fuera de este change: `DescriptionField` (sin sugerencias es un `TextField` con el placeholder que pasa el módulo), `CurrencyToggle`, `CategoryGrid` y `PaymentMethodCards` (nacen en el módulo del formulario de movimiento), `textarea`, el formato de miles en el monto, y cualquier cambio en `app/example/`.
@@ -27,12 +27,12 @@ Fuera de este change: `DescriptionField` (sin sugerencias es un `TextField` con 
 
 ### Modified Capabilities
 
-- `dev-gallery`: la galería suma una sección por cada campo de formulario y el ícono `down` en la lista de íconos disponibles.
+- `dev-gallery`: la galería suma una sección por cada campo de formulario y el ícono `chevron-down` en la lista de íconos disponibles.
 
 ## Impact
 
 - Código nuevo en `src/shared/components/`: `Field/` (interno), `TextField/`, `AmountField/`, `SelectField/`, `SegmentedControl/`, cada uno con su `__tests__/`.
-- `src/shared/components/Icon/Icon.tsx` (y su test): se añade `down`.
+- `src/shared/components/Icon/Icon.tsx` (y su test): se añade `chevron-down`.
 - `src/app/gallery/pages/GalleryPage/GalleryPage.tsx` (y su test): secciones nuevas.
 - Sin dependencias nuevas. Sin cambios en `app/example/` ni en `form-validation`: sus requisitos siguen igual, los campos nuevos los hacen posibles.
 - `docs/architecture.md` y `docs/conventions.md`: se revisan al final, pero este change no decide estructura de carpetas ni dependencias entre ellas.

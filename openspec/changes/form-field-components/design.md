@@ -60,7 +60,11 @@ No hay `DateField`: `TextField type="date"` ofrece el selector nativo, mejor en 
 
 ### `SelectField` nativo
 
-`<select>` con `appearance-none` y, encima, el ícono `down` (nuevo en `Icon`) posicionado a la derecha con `pointer-events-none` para que el clic llegue al `select`. Recibe `options: { value, label }[]` y un `placeholder` opcional que se pinta como primera `<option value="">`. Razones: accesibilidad, el selector nativo del celular y `register` directo.
+`<select>` con `appearance-none` y, encima, el ícono `chevron-down` (nuevo en `Icon`) posicionado a la derecha con `pointer-events-none` para que el clic llegue al `select`. Recibe `options: { value, label }[]` y un `placeholder` opcional que se pinta como primera `<option value="">`. Razones: accesibilidad, el selector nativo del celular y `register` directo.
+
+El ícono se llama `chevron-down` y no `down` porque en el DS `down` es la flecha ↓ que usa `TypeIcon` (gasto y pago de deuda). `down` queda reservado para esa flecha, que llega con `TypeIcon` junto con `up`, `card` y `swap`. `left` y `right`, que también son chevrones, no cambian.
+
+- **Alternativa: llamar `down` al chevron y `arrow-down` a la flecha futura.** Rechazada: separa los nombres de `Icon` de los del DS.
 
 ### `AmountField` con prefijo de texto
 

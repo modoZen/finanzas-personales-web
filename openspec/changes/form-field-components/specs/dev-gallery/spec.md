@@ -11,7 +11,7 @@ La galería SHALL tener una sección por cada componente compartido que ya exist
 
 #### Scenario: Íconos disponibles
 - **WHEN** el usuario abre la galería
-- **THEN** la sección de íconos muestra cada ícono disponible con su nombre, incluida la flecha hacia abajo
+- **THEN** la sección de íconos muestra cada ícono disponible con su nombre, incluido el chevron hacia abajo
 
 #### Scenario: Variantes del botón
 - **WHEN** el usuario abre la galería

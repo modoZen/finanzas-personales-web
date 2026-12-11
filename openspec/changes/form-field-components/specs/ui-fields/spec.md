@@ -81,7 +81,7 @@ El campo de monto SHALL mostrar a la izquierda del valor un prefijo de texto que
 - **THEN** el campo conserva exactamente lo escrito
 
 ### Requirement: El campo de selección elige una opción de una lista
-El campo de selección SHALL mostrar las opciones que se le pasen con el control nativo de selección, SHALL poder ofrecer una opción inicial vacía con un texto indicativo y SHALL mostrar un ícono de flecha hacia abajo que no intercepta los clics.
+El campo de selección SHALL mostrar las opciones que se le pasen con el control nativo de selección, SHALL poder ofrecer una opción inicial vacía con un texto indicativo y SHALL mostrar un ícono de chevron hacia abajo que no intercepta los clics.
 
 #### Scenario: Elegir una opción
 - **WHEN** el usuario elige la opción «Soles» de un campo de selección
