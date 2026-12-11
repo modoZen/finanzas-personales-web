@@ -31,7 +31,7 @@ interface SegmentedControlProps extends Omit<
 }
 
 const optionClasses =
-  'relative flex min-h-9 cursor-pointer items-center justify-center rounded-pill px-2 ' +
+  'relative flex min-h-9 cursor-pointer items-center justify-center rounded-lg px-2 py-1 ' +
   'text-center text-caption font-bold text-ink-muted ' +
   'has-[:checked]:bg-primary has-[:checked]:text-on-primary has-[:disabled]:cursor-not-allowed ' +
   'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary ' +
@@ -53,7 +53,7 @@ const SegmentedControl: FC<SegmentedControlProps> = ({
   return (
     <fieldset className={`min-w-0 ${className ?? ''}`.trim()}>
       <legend className='mb-1 text-caption text-ink-muted'>{legend}</legend>
-      <div className='flex w-fit max-w-full rounded-pill bg-surface p-1 shadow-raised has-disabled:opacity-50'>
+      <div className='flex w-fit max-w-full items-center rounded-pill bg-surface p-1 shadow-raised has-disabled:opacity-50'>
         {options.map((option) => (
           <label key={option.value} className={optionClasses}>
             <input
