@@ -12,16 +12,17 @@ interface FieldProps {
   hint?: string;
   error?: string;
   id?: string;
+  className?: string;
   children: (control: FieldControlProps) => ReactNode;
 }
 
-const Field: FC<FieldProps> = ({ label, hint, error, id, children }) => {
+const Field: FC<FieldProps> = ({ label, hint, error, id, className, children }) => {
   const generatedId = useId();
   const controlId = id ?? generatedId;
   const messageId = `${controlId}-message`;
 
   return (
-    <div className='flex flex-col gap-1'>
+    <div className={`flex flex-col gap-1 ${className ?? ''}`.trim()}>
       <label htmlFor={controlId} className='text-caption text-ink-muted'>
         {label}
       </label>

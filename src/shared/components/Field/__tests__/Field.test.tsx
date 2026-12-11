@@ -26,6 +26,12 @@ describe('Field', () => {
     expect(screen.getByRole('textbox', { name: 'Título' })).toHaveAttribute('id', 'title');
   });
 
+  it('adds className to the container of the label, the control and the message', () => {
+    render(<TestField className='col-span-2' />);
+
+    expect(screen.getByText('Título').parentElement).toHaveClass('col-span-2', 'flex');
+  });
+
   it('has no description without hint or error', () => {
     render(<TestField />);
 

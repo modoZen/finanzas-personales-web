@@ -26,7 +26,9 @@ Motivación y alcance en `proposal.md`; comportamiento exigido en `specs/ui-fiel
 
 ### `Field` interno con función como hijo
 
-`Field` (en `shared/components/Field/`) recibe `label`, `hint`, `error`, `id` opcional y `children`: una función que recibe `{ id, describedBy, invalid }` y devuelve el control. Genera los ids con `useId`, pinta la etiqueta (`<label htmlFor>`), y bajo el control pinta el error o, si no hay error, la ayuda. `describedBy` es el id del error si hay error, el de la ayuda si hay ayuda y `undefined` en otro caso; `invalid` es `true` solo con error.
+`Field` (en `shared/components/Field/`) recibe `label`, `hint`, `error`, `id` y `className` opcionales y `children`: una función que recibe `{ id, describedBy, invalid }` y devuelve el control. Genera los ids con `useId`, pinta la etiqueta (`<label htmlFor>`), y bajo el control pinta el error o, si no hay error, la ayuda. `describedBy` es el id del error si hay error, el de la ayuda si hay ayuda y `undefined` en otro caso; `invalid` es `true` solo con error.
+
+El `className` de `TextField`, `AmountField` y `SelectField` va a la raíz del campo (el `div` de `Field`), no al control: el módulo lo usa para acomodar el campo entero, con su etiqueta y su mensaje (`mt-4`, `col-span-2`, ancho), igual que en `Button` va a la raíz del componente.
 
 `TextField`, `AmountField` y `SelectField` lo usan; nadie más lo importa y la galería no le dedica sección.
 
@@ -80,6 +82,7 @@ El tamaño del texto del monto: el bundle usa 20 px/800, que no es ningún token
 
 Siguen `tokens.json`, no el bundle, donde difieren:
 - Control: `min-h-12`, `rounded-lg`, `border-[1.5px] border-control-border`, fondo `surface`, texto `text-body text-ink`; el placeholder en `ink-muted`. Foco: `border-primary` y halo `ring-3 ring-primary-soft`, sin `outline`. Error: `border-error`. Deshabilitado: atenuado (`opacity-50`) y `cursor-not-allowed`, como `Button`.
+- Error y foco a la vez: el borde sigue en `error` y se añade un `outline` de 2 px en `primary`, separado 2 px, como el de `Button` (en `AmountField`, sobre el contenedor con `focus-within`). Sin él, la única señal de foco es el halo `primary-soft`, casi invisible sobre blanco, justo cuando react-hook-form enfoca el primer campo inválido. El DS «Yupana» tiene este mismo defecto: se propone corregirlo allá.
 - Etiqueta: `text-caption text-ink-muted` (los tokens la ponen como «etiquetas de campo» en `ink-muted`; el bundle la pinta en `ink`).
 - Ayuda: `text-small text-ink-muted`. Error: `text-small text-error` con `Icon alert`.
 - Separación entre etiqueta, control y mensaje: `gap-1`.

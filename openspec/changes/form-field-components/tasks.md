@@ -7,10 +7,10 @@
 
 ## 2. Campos de texto, monto y selección
 
-- [ ] 2.1 Crear `TextField` sobre `Field` con los estilos de `design.md` (foco, error, deshabilitado, `type` libre, `ref` y atributos del `input`) y su test; verificar que cubre: nombre accesible, placeholder sin sustituir la etiqueta, `aria-invalid`, descripción, deshabilitado sin edición y `type="date"`.
-- [ ] 2.2 Crear `AmountField` con `prefixText`, contenedor con borde y foco, `inputMode="decimal"`, prefijo en la descripción, y su test; verificar que cubre: prefijo visible y en `aria-describedby` antes de la ayuda o el error, `inputMode`, valor conservado tal cual, estado de error en el contenedor.
-- [ ] 2.3 Crear `SelectField` con `options`, `placeholder` opcional, `appearance-none` y el ícono `chevron-down` con `pointer-events-none`, y su test; verificar que cubre: elegir una opción, opción inicial vacía con su texto, ayuda y error, deshabilitado.
-- [ ] 2.4 Añadir a cada test de `TextField`, `AmountField` y `SelectField` un caso que los registra con un `useForm` real (sin `Controller`), envía y comprueba el valor recibido y que un campo inválido recibe el foco; verificar con `npx vitest run src/shared/components`.
+- [x] 2.1 Crear `TextField` sobre `Field` con los estilos de `design.md` (foco, error, deshabilitado, `type` libre, `ref` y atributos del `input`) y su test; verificar que cubre: nombre accesible, placeholder sin sustituir la etiqueta, `aria-invalid`, descripción, deshabilitado sin edición y `type="date"`.
+- [x] 2.2 Crear `AmountField` con `prefixText`, contenedor con borde y foco, `inputMode="decimal"`, prefijo en la descripción, y su test; verificar que cubre: prefijo visible y en `aria-describedby` antes de la ayuda o el error, `inputMode`, valor conservado tal cual, estado de error en el contenedor.
+- [x] 2.3 Crear `SelectField` con `options`, `placeholder` opcional, `appearance-none` y el ícono `chevron-down` con `pointer-events-none`, y su test; verificar que cubre: elegir una opción, opción inicial vacía con su texto, ayuda y error, deshabilitado.
+- [x] 2.4 Añadir a cada test de `TextField`, `AmountField` y `SelectField` un caso que los registra con un `useForm` real (sin `Controller`), envía y comprueba el valor recibido y que un campo inválido recibe el foco; verificar con `npx vitest run src/shared/components`.
 
 ## 3. Selector segmentado
 
