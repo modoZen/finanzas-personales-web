@@ -14,7 +14,7 @@
 
 ## 3. Selector segmentado
 
-- [ ] 3.1 Crear `SegmentedControl` (`fieldset` + `legend` visible, radios nativos `sr-only` bajo etiquetas con `has-[:checked]` y `has-[:focus-visible]`, `options`, atributos del `input` repartidos a cada radio) y su test; verificar que cubre: grupo anunciado con su nombre, elegir con clic, flecha derecha elige la siguiente opción, deshabilitado, y valor recibido al registrarlo con `useForm`.
+- [x] 3.1 Crear `SegmentedControl` (`fieldset` + `legend` visible, radios nativos `sr-only` bajo etiquetas con `has-[:checked]` y `has-[:focus-visible]`, `options`, atributos del `input` repartidos a cada radio) y su test; verificar que cubre: grupo anunciado con su nombre, elegir con clic, flecha derecha elige la siguiente opción, deshabilitado, y valor recibido al registrarlo con `useForm`.
 
 ## 4. Galería
 
@@ -25,4 +25,4 @@
 
 - [ ] 5.1 Ejecutar `npm run lint`, `npx tsc -b` (o el script de typecheck del proyecto) y `npm test`; verificar que pasan sin errores.
 - [ ] 5.2 Ejecutar el build de producción y comprobar que ningún archivo generado contiene los textos de la galería de los campos nuevos (como exige `dev-gallery`); verificar con `grep` sobre `dist/`.
-- [ ] 5.3 Revisar que el change respeta `docs/architecture.md` y `docs/conventions.md` (una carpeta por componente con su `__tests__/`, `FC` con flecha, imports con `@/` entre carpetas de primer nivel y relativos dentro de `shared/`) y confirmar que `docs/architecture.md` no necesita cambios porque el change no decide estructura; dejar constancia del resultado.
+- [ ] 5.3 Revisar que el change respeta `docs/architecture.md` y `docs/conventions.md` (una carpeta por componente con su `__tests__/`, `FC` con flecha, imports con `@/` entre carpetas de primer nivel y relativos dentro de `shared/`) y confirmar que el único cambio en `docs/architecture.md` es la excepción de los colores del sistema en la regla 23, porque el change no decide estructura; dejar constancia del resultado.

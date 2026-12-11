@@ -53,6 +53,12 @@ El ícono del error (`alert`) es decorativo (`aria-hidden`, ya lo es en `Icon`).
 
 Recibe `legend`, `options: { value, label }[]` y los atributos del `input` (`name`, `onChange`, `onBlur`, `ref`, `disabled`), que reparte a cada radio. Visual del DS (`CurrencyToggle`/`.yp-seg`): píldora en `surface` con `shadow-raised` y opción activa en `primary` con `on-primary`.
 
+Detalles de la implementación:
+- **Selección sin formulario:** acepta `defaultValue` (la opción elegida al montar). Si no recibe `name`, genera uno con `useId`, porque los radios solo se excluyen entre sí cuando lo comparten.
+- **Raíz:** `className` va al `fieldset`, como en los demás campos. No admite `aria-label`, `aria-labelledby`, `aria-describedby` ni `aria-invalid`, que se repartirían a todos los radios: el nombre del grupo es la `legend` y no hay ayuda ni error. Se declaran como `?: never`, porque quitarlos con `Omit` no basta: JSX acepta cualquier atributo con guion no declarado.
+- **Pantallas angostas:** el `fieldset` lleva `min-w-0`, así puede encogerse, y el texto de una opción pasa a otra línea en sus espacios. Las opciones tienen alto mínimo (`min-h-9`) y no fijo, para crecer con él. El selector es para pocas opciones cortas: varias palabras largas todavía se desbordan, y no se parte en filas (`flex-wrap`) porque el diseño no lo contempla. El ancho mínimo de cada opción es de 52 px: 36 px en el texto (`min-w-9`) más el relleno de la etiqueta (`px-2`). Va en el texto y no en la etiqueta, para que ninguna se encoja por debajo de su palabra más larga.
+- **Alto contraste (`forced-colors`):** el navegador reemplaza los colores y la opción elegida dejaría de distinguirse. Esa opción usa `Highlight` y `HighlightText` con `forced-color-adjust: none`, y el anillo de foco pasa a `CanvasText`, porque con ese ajuste conservaría `primary`, poco visible sobre un fondo oscuro. Es una **excepción a la regla 23** de `architecture.md`: son colores del sistema operativo, no de la paleta, y no tienen token.
+
 - **Alternativa: botones con `aria-pressed`** (como el `CurrencyToggle` del DS). Rechazada: `aria-pressed` es para botones sueltos que se activan y desactivan, no para elegir una opción de un grupo.
 - **Alternativa: botones con `role="radio"`.** Rechazada: hay que programar las flechas y el `tabindex` móvil, y registrar con `Controller`.
 

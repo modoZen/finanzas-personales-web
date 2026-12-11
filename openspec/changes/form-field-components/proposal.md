@@ -35,4 +35,5 @@ Fuera de este change: `DescriptionField` (sin sugerencias es un `TextField` con 
 - `src/shared/components/Icon/Icon.tsx` (y su test): se añade `chevron-down`.
 - `src/app/gallery/pages/GalleryPage/GalleryPage.tsx` (y su test): secciones nuevas.
 - Sin dependencias nuevas. Sin cambios en `app/example/` ni en `form-validation`: sus requisitos siguen igual, los campos nuevos los hacen posibles.
-- `docs/architecture.md` y `docs/conventions.md`: se revisan al final, pero este change no decide estructura de carpetas ni dependencias entre ellas.
+- `docs/architecture.md`: la regla 23 gana una excepción para los colores del sistema dentro de `forced-colors`. Este change no decide estructura de carpetas ni dependencias entre ellas.
+- `docs/conventions.md`: se revisa al final; no cambia.

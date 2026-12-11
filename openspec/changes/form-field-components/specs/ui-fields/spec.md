@@ -96,7 +96,7 @@ El campo de selección SHALL mostrar las opciones que se le pasen con el control
 - **THEN** se abre la lista de opciones como si hubiera pulsado el campo
 
 ### Requirement: El selector segmentado elige una opción entre pocas
-El selector segmentado SHALL ser un grupo con nombre accesible, mostrado como una etiqueta visible, SHALL mostrar todas sus opciones a la vez y SHALL permitir elegir exactamente una. El teclado SHALL moverse entre las opciones con las flechas.
+El selector segmentado es para pocas opciones de texto corto. SHALL ser un grupo con nombre accesible, mostrado como una etiqueta visible, SHALL mostrar todas sus opciones a la vez y SHALL permitir elegir exactamente una. El teclado SHALL moverse entre las opciones con las flechas.
 
 #### Scenario: Nombre del grupo
 - **WHEN** se muestra un selector segmentado con la etiqueta «Tipo»
@@ -109,6 +109,14 @@ El selector segmentado SHALL ser un grupo con nombre accesible, mostrado como un
 #### Scenario: Moverse con el teclado
 - **WHEN** el usuario enfoca la opción elegida y pulsa la flecha derecha
 - **THEN** se elige la opción siguiente
+
+#### Scenario: Alto contraste
+- **WHEN** el sistema operativo tiene activo el modo de alto contraste
+- **THEN** la opción elegida se sigue distinguiendo de las demás
+
+#### Scenario: Pantalla angosta
+- **WHEN** se muestra con las opciones «Ingreso», «Gasto», «Transferencia» y «Pago de deuda» en una pantalla de 320 px de ancho
+- **THEN** el selector cabe en la pantalla y ninguna opción se desborda ni se monta sobre otra
 
 #### Scenario: Selector deshabilitado
 - **WHEN** se muestra un selector segmentado deshabilitado
