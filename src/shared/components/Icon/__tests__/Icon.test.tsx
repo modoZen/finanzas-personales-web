@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import Icon, { type IconName } from '../Icon';
 
-const names: IconName[] = ['plus', 'close', 'left', 'right', 'alert', 'list'];
+const names: IconName[] = ['plus', 'close', 'left', 'right', 'chevron-down', 'alert', 'list'];
 
 describe('Icon', () => {
   it.each(names)('draws the %s icon as an SVG hidden from assistive technology', (name) => {

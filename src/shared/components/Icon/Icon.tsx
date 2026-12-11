@@ -1,6 +1,6 @@
 import type { FC, ReactNode } from 'react';
 
-export type IconName = 'plus' | 'close' | 'left' | 'right' | 'alert' | 'list';
+export type IconName = 'plus' | 'close' | 'left' | 'right' | 'chevron-down' | 'alert' | 'list';
 
 interface IconProps {
   name: IconName;
@@ -22,6 +22,7 @@ const icons: Record<IconName, ReactNode> = {
   ),
   left: <path d='M15 6l-6 6 6 6' />,
   right: <path d='M9 6l6 6-6 6' />,
+  'chevron-down': <path d='M6 9l6 6 6-6' />,
   alert: (
     <>
       <circle cx='12' cy='12' r='9' strokeWidth={2} />
