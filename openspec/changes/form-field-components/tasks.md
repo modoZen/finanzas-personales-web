@@ -19,10 +19,10 @@
 ## 4. Galería
 
 - [x] 4.1 Añadir `chevron-down` a la lista de íconos de `GalleryPage` y las secciones de `TextField` (normal, con ayuda, con error, deshabilitado y de fecha), `AmountField`, `SelectField` y `SegmentedControl` (con una opción elegida y deshabilitado), cada una con encabezado y región con nombre; actualizar el test de `GalleryPage` y verificar que pasa.
-- [ ] 4.2 Revisar en el navegador (`npm run dev`, `/gallery`) la apariencia frente al DS: foco, error, el ícono nativo del calendario, el tamaño del texto del monto y el selector segmentado en el celular; informar lo que se comprobó y lo que no. Si el calendario o el monto desentonan, detenerse y proponer `/opsx:update` en lugar de improvisar.
+- [x] 4.2 Revisar en el navegador (`npm run dev`, `/gallery`) la apariencia frente al DS: foco, error, el ícono nativo del calendario, el tamaño del texto del monto y el selector segmentado en el celular; informar lo que se comprobó y lo que no. Si el calendario o el monto desentonan, detenerse y proponer `/opsx:update` en lugar de improvisar.
 
 ## 5. Verificación del change
 
-- [ ] 5.1 Ejecutar `npm run lint`, `npx tsc -b` (o el script de typecheck del proyecto) y `npm test`; verificar que pasan sin errores.
-- [ ] 5.2 Ejecutar el build de producción y comprobar que ningún archivo generado contiene los textos de la galería de los campos nuevos (como exige `dev-gallery`); verificar con `grep` sobre `dist/`.
-- [ ] 5.3 Revisar que el change respeta `docs/architecture.md` y `docs/conventions.md` (una carpeta por componente con su `__tests__/`, `FC` con flecha, imports con `@/` entre carpetas de primer nivel y relativos dentro de `shared/`) y confirmar que el único cambio en `docs/architecture.md` es la excepción de los colores del sistema en la regla 23, porque el change no decide estructura; dejar constancia del resultado.
+- [x] 5.1 Ejecutar `npm run lint`, `npx tsc -b` (o el script de typecheck del proyecto) y `npm test`; verificar que pasan sin errores.
+- [x] 5.2 Ejecutar el build de producción y comprobar que ningún archivo generado contiene los textos de la galería de los campos nuevos (como exige `dev-gallery`); verificar con `grep` sobre `dist/`.
+- [x] 5.3 Revisar que el change respeta `docs/architecture.md` y `docs/conventions.md` (una carpeta por componente con su `__tests__/`, `FC` con flecha, imports con `@/` entre carpetas de primer nivel y relativos dentro de `shared/`) y confirmar que el único cambio en `docs/architecture.md` es la excepción de los colores del sistema en la regla 23, porque el change no decide estructura; dejar constancia del resultado.
