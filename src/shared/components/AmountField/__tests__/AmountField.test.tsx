@@ -61,7 +61,7 @@ describe('AmountField', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input.parentElement).toHaveClass(
       'has-[[aria-invalid=true]]:border-error',
-      'has-[[aria-invalid=true]]:focus-within:outline-primary',
+      'has-[[aria-invalid=true]]:focus-within:ring-error',
     );
   });
 
@@ -97,7 +97,8 @@ describe('AmountField', () => {
 
     expect(screen.getByRole('textbox').parentElement).toHaveClass(
       'focus-within:border-primary',
-      'focus-within:ring-3',
+      'focus-within:ring-1',
+      'focus-within:outline-hidden',
     );
   });
 

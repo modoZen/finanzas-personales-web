@@ -72,13 +72,13 @@ describe('TextField', () => {
 
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input).toHaveAccessibleDescription('Escribe un título.');
-    expect(input).toHaveClass('aria-invalid:border-error', 'aria-invalid:focus:outline-primary');
+    expect(input).toHaveClass('aria-invalid:border-error', 'aria-invalid:focus:ring-error');
   });
 
   it('shows a focus indicator', () => {
     render(<TextField label='Título' />);
 
-    expect(screen.getByRole('textbox')).toHaveClass('focus:border-primary', 'focus:ring-3');
+    expect(screen.getByRole('textbox')).toHaveClass('focus:border-primary', 'focus:ring-1');
   });
 
   it('does not change while disabled', async () => {

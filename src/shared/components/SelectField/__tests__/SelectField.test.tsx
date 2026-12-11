@@ -82,7 +82,7 @@ describe('SelectField', () => {
 
     expect(select).toHaveAccessibleDescription('Elige una moneda.');
     expect(select).toHaveAttribute('aria-invalid', 'true');
-    expect(select).toHaveClass('aria-invalid:focus:outline-primary');
+    expect(select).toHaveClass('aria-invalid:focus:ring-error');
   });
 
   it('draws a chevron that lets the clicks through', () => {
@@ -106,7 +106,7 @@ describe('SelectField', () => {
   it('shows a focus indicator', () => {
     render(<SelectField label='Moneda' options={options} />);
 
-    expect(screen.getByRole('combobox')).toHaveClass('focus:border-primary', 'focus:ring-3');
+    expect(screen.getByRole('combobox')).toHaveClass('focus:border-primary', 'focus:ring-1');
   });
 
   it('is registered in a form without a Controller', async () => {
