@@ -18,7 +18,7 @@
 
 ## 4. Galería
 
-- [ ] 4.1 Añadir `chevron-down` a la lista de íconos de `GalleryPage` y las secciones de `TextField` (normal, con ayuda, con error, deshabilitado y de fecha), `AmountField`, `SelectField` y `SegmentedControl` (con una opción elegida y deshabilitado), cada una con encabezado y región con nombre; actualizar el test de `GalleryPage` y verificar que pasa.
+- [x] 4.1 Añadir `chevron-down` a la lista de íconos de `GalleryPage` y las secciones de `TextField` (normal, con ayuda, con error, deshabilitado y de fecha), `AmountField`, `SelectField` y `SegmentedControl` (con una opción elegida y deshabilitado), cada una con encabezado y región con nombre; actualizar el test de `GalleryPage` y verificar que pasa.
 - [ ] 4.2 Revisar en el navegador (`npm run dev`, `/gallery`) la apariencia frente al DS: foco, error, el ícono nativo del calendario, el tamaño del texto del monto y el selector segmentado en el celular; informar lo que se comprobó y lo que no. Si el calendario o el monto desentonan, detenerse y proponer `/opsx:update` en lugar de improvisar.
 
 ## 5. Verificación del change

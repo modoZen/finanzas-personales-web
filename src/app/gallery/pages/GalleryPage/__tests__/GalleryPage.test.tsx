@@ -58,10 +58,14 @@ describe('GalleryPage', () => {
       'EmptyState',
       'ErrorNotice',
       'ErrorFallback',
+      'TextField',
+      'AmountField',
+      'SelectField',
+      'SegmentedControl',
     ]) {
       expect(region(name)).toBeInTheDocument();
     }
-    expect(screen.getAllByRole('region')).toHaveLength(11);
+    expect(screen.getAllByRole('region')).toHaveLength(15);
   });
 
   describe('tokens section', () => {
@@ -107,8 +111,8 @@ describe('GalleryPage', () => {
 
     const section = within(region('Icon'));
 
-    expect(section.getAllByRole('listitem')).toHaveLength(6);
-    for (const name of ['plus', 'close', 'left', 'right', 'alert', 'list']) {
+    expect(section.getAllByRole('listitem')).toHaveLength(7);
+    for (const name of ['plus', 'close', 'left', 'right', 'chevron-down', 'alert', 'list']) {
       expect(section.getByText(name)).toBeInTheDocument();
     }
   });
@@ -180,6 +184,59 @@ describe('GalleryPage', () => {
     expect(alerts[0]).toHaveTextContent('Algo salió mal');
     expect(alerts[1]).toHaveTextContent('No se pudo guardar');
     expect(within(alerts[2]).getByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
+  });
+
+  it('shows the text field normal, with a hint, with an error, disabled and as a date', () => {
+    const region = renderGallery();
+
+    const section = within(region('TextField'));
+
+    expect(section.getByLabelText('Descripción')).toBeEnabled();
+    expect(section.getByLabelText('Correo')).toHaveAccessibleDescription(
+      'El que usaste para crear tu cuenta.',
+    );
+    expect(section.getByLabelText('Nombre')).toHaveAttribute('aria-invalid', 'true');
+    expect(section.getByLabelText('Referencia')).toBeDisabled();
+    expect(section.getByLabelText('Fecha')).toHaveAttribute('type', 'date');
+  });
+
+  it('shows the amount field normal, with a hint, with an error and disabled', () => {
+    const region = renderGallery();
+
+    const section = within(region('AmountField'));
+
+    expect(section.getByLabelText('Monto')).toBeEnabled();
+    expect(section.getByLabelText('Monto que recibiste')).toHaveAccessibleDescription(
+      'S/ Monto que te depositaron.',
+    );
+    expect(section.getByLabelText('Monto pagado')).toHaveAttribute('aria-invalid', 'true');
+    expect(section.getByLabelText('Monto de la compra')).toBeDisabled();
+  });
+
+  it('shows the select field normal, with a hint, with an error and disabled', () => {
+    const region = renderGallery();
+
+    const section = within(region('SelectField'));
+
+    expect(section.getByLabelText('Moneda')).toBeEnabled();
+    expect(section.getByLabelText('Moneda de la caja')).toHaveAccessibleDescription(
+      'La de tu cuenta.',
+    );
+    expect(section.getByLabelText('Moneda de la deuda')).toHaveAttribute('aria-invalid', 'true');
+    expect(section.getByLabelText('Moneda del sueldo')).toBeDisabled();
+  });
+
+  it('shows the segmented control with a chosen option and disabled', () => {
+    const region = renderGallery();
+
+    const section = within(region('SegmentedControl'));
+    const chosen = within(section.getByRole('group', { name: 'Tipo' }));
+    const disabled = within(section.getByRole('group', { name: 'Tipo (deshabilitado)' }));
+
+    expect(chosen.getByRole('radio', { name: 'Gasto' })).toBeChecked();
+    for (const radio of disabled.getAllByRole('radio')) {
+      expect(radio).toBeDisabled();
+    }
   });
 
   it('shows the page failure notice with its reload button', () => {

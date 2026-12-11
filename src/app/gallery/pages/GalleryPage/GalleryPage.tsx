@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import AmountField from '@/shared/components/AmountField/AmountField';
 import Button from '@/shared/components/Button/Button';
 import ErrorFallback from '@/shared/components/ErrorFallback/ErrorFallback';
 import EmptyState from '@/shared/components/EmptyState/EmptyState';
@@ -7,6 +8,9 @@ import Fab from '@/shared/components/Fab/Fab';
 import IconButton from '@/shared/components/IconButton/IconButton';
 import Icon, { type IconName } from '@/shared/components/Icon/Icon';
 import Logo from '@/shared/components/Logo/Logo';
+import SegmentedControl from '@/shared/components/SegmentedControl/SegmentedControl';
+import SelectField from '@/shared/components/SelectField/SelectField';
+import TextField from '@/shared/components/TextField/TextField';
 import LoadingBar from '@/shared/components/LoadingBar/LoadingBar';
 import Spinner from '@/shared/components/Spinner/Spinner';
 
@@ -64,9 +68,33 @@ const iconNames = [
   'close',
   'left',
   'right',
+  'chevron-down',
   'alert',
   'list',
 ] as const satisfies readonly IconName[];
+
+const currencyOptions = [
+  { value: 'pen', label: 'Soles' },
+  { value: 'usd', label: 'Dólares' },
+] as const;
+
+const typeOptions = [
+  { value: 'income', label: 'Ingreso' },
+  { value: 'expense', label: 'Gasto' },
+  { value: 'exchange', label: 'Cambio de moneda' },
+] as const;
+
+const symbolOptions = [
+  { value: 'pen', label: 'S/' },
+  { value: 'usd', label: 'US$' },
+] as const;
+
+const longOptions = [
+  { value: 'income', label: 'Ingreso' },
+  { value: 'expense', label: 'Gasto' },
+  { value: 'transfer', label: 'Transferencia' },
+  { value: 'debt-payment', label: 'Pago de deuda' },
+] as const;
 
 const GalleryPage: FC = () => (
   <div className='flex flex-col gap-10 text-ink'>
@@ -255,6 +283,66 @@ const GalleryPage: FC = () => (
         ErrorFallback
       </h2>
       <ErrorFallback />
+    </section>
+
+    <section aria-labelledby='gallery-text-field' className='flex max-w-sm flex-col gap-4'>
+      <h2 id='gallery-text-field' className='text-heading'>
+        TextField
+      </h2>
+      <TextField label='Descripción' placeholder='Ej.: Luz, Agua, Internet' />
+      <TextField label='Correo' hint='El que usaste para crear tu cuenta.' />
+      <TextField label='Nombre' error='Escribe un nombre.' />
+      <TextField label='Referencia' defaultValue='Recibo de luz' disabled />
+      <TextField label='Fecha' type='date' defaultValue='2026-12-11' />
+    </section>
+
+    <section aria-labelledby='gallery-amount-field' className='flex max-w-sm flex-col gap-4'>
+      <h2 id='gallery-amount-field' className='text-heading'>
+        AmountField
+      </h2>
+      <AmountField label='Monto' prefixText='S/' placeholder='0.00' />
+      <AmountField
+        label='Monto que recibiste'
+        prefixText='S/'
+        defaultValue='4850.00'
+        hint='Monto que te depositaron.'
+      />
+      <AmountField label='Monto pagado' prefixText='US$' error='Ingresa un monto mayor a 0.' />
+      <AmountField label='Monto de la compra' prefixText='S/' defaultValue='18.00' disabled />
+    </section>
+
+    <section aria-labelledby='gallery-select-field' className='flex max-w-sm flex-col gap-4'>
+      <h2 id='gallery-select-field' className='text-heading'>
+        SelectField
+      </h2>
+      <SelectField label='Moneda' options={currencyOptions} placeholder='Elige una moneda' />
+      <SelectField label='Moneda de la caja' options={currencyOptions} hint='La de tu cuenta.' />
+      <SelectField
+        label='Moneda de la deuda'
+        options={currencyOptions}
+        placeholder='Elige una moneda'
+        error='Elige una moneda para continuar.'
+      />
+      <SelectField label='Moneda del sueldo' options={currencyOptions} disabled />
+    </section>
+
+    <section aria-labelledby='gallery-segmented-control' className='flex max-w-sm flex-col gap-4'>
+      <h2 id='gallery-segmented-control' className='text-heading'>
+        SegmentedControl
+      </h2>
+      <SegmentedControl legend='Tipo' options={typeOptions} defaultValue='expense' />
+      <SegmentedControl legend='Moneda del monto' options={symbolOptions} defaultValue='pen' />
+      <SegmentedControl
+        legend='Tipo (deshabilitado)'
+        options={typeOptions}
+        defaultValue='income'
+        disabled
+      />
+      <SegmentedControl
+        legend='Cuatro opciones'
+        options={longOptions}
+        defaultValue='debt-payment'
+      />
     </section>
   </div>
 );
