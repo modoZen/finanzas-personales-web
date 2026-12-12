@@ -10,8 +10,8 @@
 
 ## 2. Documentación
 
-- [ ] 2.1 Añadir a `docs/conventions.md` el punto 9 «Tipografía» con las dos reglas (solo los estilos de la escala, se sube el peso y no se inventa un tamaño ni se usa `text-sm`/`text-lg` de Tailwind; el texto que se escribe en un control usa 16 px o más, por el zoom de Safari en iOS, sin bloquear el zoom), sin copiar valores ni reglas del DS; verificar releyendo el archivo y que `npx prettier --check docs/conventions.md` pasa.
-- [ ] 2.2 Confirmar que `docs/architecture.md` no necesita cambios (la regla 23 sigue igual) y que el punto 9 no contradice los demás; verificar con `grep -n "text-" docs/*.md`.
+- [x] 2.1 Añadir a `docs/conventions.md` el punto 9 «Tipografía» con las dos reglas (solo los estilos de la escala, se sube el peso y no se inventa un tamaño ni se usa `text-sm`/`text-lg` de Tailwind; el texto que se escribe en un control usa 16 px o más, por el zoom de Safari en iOS, sin bloquear el zoom), sin copiar valores ni reglas del DS; verificar releyendo el archivo y que `npx prettier --check docs/conventions.md` pasa.
+- [x] 2.2 Confirmar que `docs/architecture.md` no necesita cambios (la regla 23 sigue igual) y que el punto 9 no contradice los demás; verificar con `grep -n "text-" docs/*.md`.
 
 ## Workflow follow-up
 

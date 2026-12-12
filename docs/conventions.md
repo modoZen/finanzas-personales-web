@@ -44,3 +44,9 @@ Reglas de código y estilo que no son de carpetas ni archivos (esas viven en `ar
    pasa la función `mutate` de su mutación y, en su `onSuccess`, desmonta el formulario, de modo que
    el siguiente se abre nuevo y no hace falta `reset()`. Si el envío falla, el formulario sigue
    abierto con lo escrito y el error lo muestra la página a partir del estado de la mutación.
+9. **Tipografía**: el texto usa solo los estilos de la escala (`text-display`, `text-title`,
+   `text-heading`, `text-body-strong`, `text-body`, `text-caption`, `text-small`). Se puede subir el
+   peso, pero no inventar un tamaño ni usar `text-sm`, `text-lg` y similares de Tailwind. El texto
+   que se escribe en un control (`input`, `select`) usa un estilo de 16 px o más, porque Safari en
+   iOS hace zoom al enfocar campos más chicos; no se resuelve bloqueando el zoom. Los valores y las
+   reglas para armar la escala viven en el Design System, no se copian aquí.
