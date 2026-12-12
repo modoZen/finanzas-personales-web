@@ -11,7 +11,7 @@
 
 ## 2. Documentación
 
-- [ ] 2.1 En `docs/product/visual.md`, sumar `SelectField` y `SegmentedControl` a la lista de componentes del DS (el recuento pasa de 16 a 18) y quitar que «falta el selector segmentado» (las tarjetas de «¿Cómo lo pagaste?» siguen pendientes); verificar releyendo la sección y con `npx prettier --check docs/product/visual.md`.
+- [x] 2.1 En `docs/product/visual.md`, sumar `SelectField` y `SegmentedControl` a la lista de componentes del DS (el recuento pasa de 16 a 18) y quitar que «falta el selector segmentado» (las tarjetas de «¿Cómo lo pagaste?» siguen pendientes); verificar releyendo la sección y con `npx prettier --check docs/product/visual.md`.
 
 ## Workflow follow-up
 

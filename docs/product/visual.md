@@ -61,11 +61,10 @@ Las categorías se muestran con monograma (dos letras) hasta que tengan íconos 
 - Tokens con nombres por propósito: `bg`, `surface`, `surface-muted`, `ink`, `ink-muted`, `line`,
   `control-border`, `primary` (y `-hover`, `-soft`, `-tint`), `on-primary`, `income` (y `-soft`,
   `-surface`), `credit` (y `-soft`), `error` (y `-soft`), `overlay`.
-- 16 componentes: Logo, Button (primary, secondary, ghost, danger), IconButton, Fab, TextField,
-  AmountField, DescriptionField, CurrencyToggle, CategoryGrid, TypeIcon, MovementRow, SummaryCard,
-  Modal, LoadingBar, EmptyState, ErrorNotice.
-- Faltan dos componentes que aparecieron en las pantallas: un **selector segmentado** genérico (el
-  tipo del formulario reusa hoy el estilo de CurrencyToggle) y las **tarjetas de «¿Cómo lo
-  pagaste?»**. Se crean cuando se implemente el formulario.
+- 18 componentes: Logo, Button (primary, secondary, ghost, danger), IconButton, Fab, TextField,
+  AmountField, SelectField, SegmentedControl, DescriptionField, CurrencyToggle, CategoryGrid,
+  TypeIcon, MovementRow, SummaryCard, Modal, LoadingBar, EmptyState, ErrorNotice.
+- Falta un componente que apareció en las pantallas: las **tarjetas de «¿Cómo lo pagaste?»**. Se
+  crea cuando se implemente el formulario.
 - A cada change se le lleva solo lo suyo: al de tokens, `tokens.json`; al de componentes, el README
   y el CSS de los componentes que toque.
