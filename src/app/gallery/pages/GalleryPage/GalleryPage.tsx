@@ -71,6 +71,8 @@ const iconNames = [
   'chevron-down',
   'alert',
   'list',
+  'home',
+  'chart',
 ] as const satisfies readonly IconName[];
 
 const currencyOptions = [
@@ -166,6 +168,7 @@ const GalleryPage: FC = () => (
       <div className='flex flex-wrap items-center gap-6'>
         <Logo />
         <Logo tagline />
+        <Logo tagline='desktop' />
         <Logo showName={false} />
       </div>
     </section>

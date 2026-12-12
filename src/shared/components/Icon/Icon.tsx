@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react';
 
-export type IconName = 'plus' | 'close' | 'left' | 'right' | 'chevron-down' | 'alert' | 'list';
+export type IconName =
+  'plus' | 'close' | 'left' | 'right' | 'chevron-down' | 'alert' | 'list' | 'home' | 'chart';
 
 interface IconProps {
   name: IconName;
@@ -38,6 +39,15 @@ const icons: Record<IconName, ReactNode> = {
       <path d='M4.5 7h.01' />
       <path d='M4.5 12h.01' />
       <path d='M4.5 17h.01' />
+    </>
+  ),
+  home: <path d='M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z' />,
+  chart: (
+    <>
+      <path d='M5 19V11' />
+      <path d='M10 19V6' />
+      <path d='M15 19v-5' />
+      <path d='M20 19V9' />
     </>
   ),
 };

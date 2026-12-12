@@ -2,8 +2,8 @@
 
 ## 1. Íconos y marca
 
-- [ ] 1.1 Agregar `home` y `chart` a `Icon` con los trazos del tablero `InicioCelular` y el grosor del set, y sumarlos a la sección `Icon` de la galería. Verificación: pasan `Icon.test.tsx` y `GalleryPage.test.tsx` con 9 íconos.
-- [ ] 1.2 Ampliar `Logo` a `tagline?: boolean | 'desktop'` (la leyenda de `'desktop'` con `hidden md:inline`) y mostrar esa variante en la galería. Verificación: `Logo.test.tsx` cubre los tres valores y `GalleryPage.test.tsx` pasa con la cuarta marca.
+- [x] 1.1 Agregar `home` y `chart` a `Icon` con los trazos del tablero `InicioCelular` y el grosor del set, y sumarlos a la sección `Icon` de la galería. Verificación: pasan `Icon.test.tsx` y `GalleryPage.test.tsx` con 9 íconos.
+- [x] 1.2 Ampliar `Logo` a `tagline?: boolean | 'desktop'` (la leyenda de `'desktop'` con `hidden md:inline`) y mostrar esa variante en la galería. Verificación: `Logo.test.tsx` cubre los tres valores y `GalleryPage.test.tsx` pasa con la cuarta marca.
 
 ## 2. Layout
 

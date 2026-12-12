@@ -16,6 +16,13 @@ describe('Logo', () => {
 
     expect(screen.getByText('Yupana')).toBeInTheDocument();
     expect(screen.getByText('finanzas personales')).toBeInTheDocument();
+    expect(screen.getByText('finanzas personales')).not.toHaveClass('hidden');
+  });
+
+  it('shows the tagline only on wide screens when asked to', () => {
+    render(<Logo tagline='desktop' />);
+
+    expect(screen.getByText('finanzas personales')).toHaveClass('hidden', 'md:inline');
   });
 
   it('shows only the symbol when the name is hidden, named «Yupana» for assistive technology', () => {

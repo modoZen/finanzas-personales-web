@@ -2,7 +2,7 @@ import type { FC } from 'react';
 
 interface LogoProps {
   showName?: boolean;
-  tagline?: boolean;
+  tagline?: boolean | 'desktop';
 }
 
 const Logo: FC<LogoProps> = ({ showName = true, tagline = false }) => (
@@ -19,7 +19,11 @@ const Logo: FC<LogoProps> = ({ showName = true, tagline = false }) => (
     </svg>
     {showName && <span className='text-heading'>Yupana</span>}
     {showName && tagline && (
-      <span className='text-caption text-ink-muted'>finanzas personales</span>
+      <span
+        className={`text-caption text-ink-muted ${tagline === 'desktop' ? 'hidden md:inline' : ''}`.trim()}
+      >
+        finanzas personales
+      </span>
     )}
   </span>
 );

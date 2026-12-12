@@ -96,13 +96,15 @@ describe('GalleryPage', () => {
     });
   });
 
-  it('shows the logo in full, with the tagline and as the symbol alone', () => {
+  it('shows the logo in full, with both taglines and as the symbol alone', () => {
     const region = renderGallery();
 
     const section = within(region('Logo'));
 
-    expect(section.getAllByText('Yupana')).toHaveLength(2);
-    expect(section.getByText('finanzas personales')).toBeInTheDocument();
+    expect(section.getAllByText('Yupana')).toHaveLength(3);
+    const taglines = section.getAllByText('finanzas personales');
+    expect(taglines).toHaveLength(2);
+    expect(taglines.filter((tagline) => tagline.classList.contains('hidden'))).toHaveLength(1);
     expect(section.getByRole('img', { name: 'Yupana' })).toBeInTheDocument();
   });
 
@@ -111,8 +113,18 @@ describe('GalleryPage', () => {
 
     const section = within(region('Icon'));
 
-    expect(section.getAllByRole('listitem')).toHaveLength(7);
-    for (const name of ['plus', 'close', 'left', 'right', 'chevron-down', 'alert', 'list']) {
+    expect(section.getAllByRole('listitem')).toHaveLength(9);
+    for (const name of [
+      'plus',
+      'close',
+      'left',
+      'right',
+      'chevron-down',
+      'alert',
+      'list',
+      'home',
+      'chart',
+    ]) {
       expect(section.getByText(name)).toBeInTheDocument();
     }
   });
