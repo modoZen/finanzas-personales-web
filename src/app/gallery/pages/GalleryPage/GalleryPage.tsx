@@ -92,8 +92,8 @@ const symbolOptions = [
 const longOptions = [
   { value: 'income', label: 'Ingreso' },
   { value: 'expense', label: 'Gasto' },
-  { value: 'transfer', label: 'Transferencia' },
-  { value: 'debt-payment', label: 'Pago de deuda' },
+  { value: 'transfer', label: 'Cambio' },
+  { value: 'debt-payment', label: 'Deuda' },
 ] as const;
 
 const GalleryPage: FC = () => (

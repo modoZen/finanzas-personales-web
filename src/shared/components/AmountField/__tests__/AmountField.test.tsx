@@ -65,6 +65,12 @@ describe('AmountField', () => {
     );
   });
 
+  it('shows the placeholder with the same weight as the other fields', () => {
+    render(<AmountField label='Monto' prefixText='S/' placeholder='0.00' />);
+
+    expect(screen.getByRole('textbox')).toHaveClass('placeholder:font-medium');
+  });
+
   it('asks for the decimal keyboard', () => {
     render(<AmountField label='Monto' prefixText='S/' />);
 

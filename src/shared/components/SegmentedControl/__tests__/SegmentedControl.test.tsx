@@ -97,7 +97,7 @@ describe('SegmentedControl', () => {
     render(<SegmentedControl legend='Tipo' options={options} />);
 
     expect(screen.getByRole('group')).toHaveClass('min-w-0');
-    expect(radio('Gasto').parentElement).toHaveClass('min-h-9', 'rounded-lg', 'py-1');
+    expect(radio('Gasto').parentElement).toHaveClass('min-h-11', 'rounded-lg', 'py-1');
     expect(radio('Gasto').closest('div')).toHaveClass('items-center');
     expect(screen.getByText('Gasto')).toHaveClass('min-w-9');
   });

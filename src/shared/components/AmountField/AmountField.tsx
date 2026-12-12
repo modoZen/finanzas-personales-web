@@ -21,7 +21,7 @@ const wrapperClasses =
 
 const inputClasses =
   'min-w-0 flex-1 self-stretch bg-transparent text-heading text-ink tabular-nums ' +
-  'outline-none placeholder:text-ink-muted disabled:cursor-not-allowed';
+  'outline-none placeholder:font-medium placeholder:text-ink-muted disabled:cursor-not-allowed';
 
 // The whole box looks like the field, so pressing anywhere on it focuses the input. It runs on
 // mousedown to keep an already focused input from blurring, which would trigger its validation.
