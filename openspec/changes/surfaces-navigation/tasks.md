@@ -13,11 +13,11 @@
 
 ## 3. Solo tokens
 
-- [ ] 3.1 Cambiar las clases de `app/example/` según la tabla de design.md y agregar `--color-*: initial` y `--text-*: initial` a `@theme`. Verificación: este comando no devuelve nada, pasan los tests, `npm run build` compila y cada clase de la columna «Después» de esa tabla, más `bg-surface`, aparece en el CSS de `dist/` (las variantes van escapadas, como `hover\:bg-primary-hover`):
+- [x] 3.1 Cambiar las clases de `app/example/` según la tabla de design.md y agregar `--color-*: initial` y `--text-*: initial` a `@theme`. Verificación: este comando no devuelve nada, pasan los tests, `npm run build` compila y cada clase de la columna «Después» de esa tabla, más `bg-surface`, aparece en el CSS de `dist/` (las variantes van escapadas, como `hover\:bg-primary-hover`):
 
       grep -rnE '(bg|text|border(-[trblxyse])?|outline|ring(-offset)?|fill|stroke|from|via|to|shadow|decoration|accent|caret|divide|placeholder)-((slate|gray|zinc|neutral|stone|mauve|olive|mist|taupe|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]+|white|black)\b|\btext-(xs|sm|base|lg|xl|[2-9]xl)\b' src index.html
 
-- [ ] 3.2 Actualizar la regla 23 de `docs/architecture.md`: ya no se conservan los colores ni los tamaños de texto por defecto. Verificación: el texto coincide con `src/index.css`.
+- [x] 3.2 Actualizar la regla 23 de `docs/architecture.md`: ya no se conservan los colores ni los tamaños de texto por defecto. Verificación: el texto coincide con `src/index.css`.
 
 ## 4. Verificación integrada
 

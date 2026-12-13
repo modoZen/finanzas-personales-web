@@ -29,7 +29,7 @@ const ExamplePage: FC = () => {
 
   return (
     <section className='flex flex-col gap-4'>
-      <h1 className='text-2xl font-bold'>Ejemplo</h1>
+      <h1 className='text-title'>Ejemplo</h1>
       {isPending && <Spinner />}
       {isError && <ErrorNotice title='Algo salió mal' message='No se pudieron cargar los posts.' />}
       {posts && (
@@ -38,7 +38,7 @@ const ExamplePage: FC = () => {
             <li key={post.id}>
               <Link
                 to={generatePath(exampleRoutes.detail, { id: String(post.id) })}
-                className='text-sky-600 underline hover:text-sky-700'
+                className='text-primary underline hover:text-primary-hover'
               >
                 {post.title}
               </Link>
@@ -53,7 +53,7 @@ const ExamplePage: FC = () => {
           <button
             type='button'
             onClick={openForm}
-            className='rounded-md bg-sky-600 px-4 py-2 text-white hover:bg-sky-700'
+            className='rounded-md bg-primary px-4 py-2 text-on-primary hover:bg-primary-hover'
           >
             Nuevo post
           </button>

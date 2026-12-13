@@ -2,6 +2,10 @@
 @import '@fontsource-variable/plus-jakarta-sans';
 
 @theme {
+  /* Tailwind's default colors and text sizes are removed: only the tokens below exist. */
+  --color-*: initial;
+  --text-*: initial;
+
   --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Colors: named by purpose. Blue (primary) is only for what can be tapped or is active. */

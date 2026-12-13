@@ -21,11 +21,11 @@ const ExampleDetailPage: FC = () => {
       {error && <ErrorNotice title='Algo salió mal' message={errorMessage} />}
       {post && (
         <>
-          <h1 className='text-2xl font-bold'>{post.title}</h1>
+          <h1 className='text-title'>{post.title}</h1>
           <p>{post.body}</p>
         </>
       )}
-      <Link to='..' className='text-sky-600 underline hover:text-sky-700'>
+      <Link to='..' className='text-primary underline hover:text-primary-hover'>
         Volver al listado
       </Link>
     </section>

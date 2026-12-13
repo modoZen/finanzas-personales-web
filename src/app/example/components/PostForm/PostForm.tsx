@@ -36,11 +36,11 @@ const PostForm: FC<PostFormProps> = ({ onSubmit, onCancel, isPending }) => {
           id={`${formId}-title`}
           aria-invalid={errors.title ? true : undefined}
           aria-describedby={errors.title ? `${formId}-title-error` : undefined}
-          className='rounded-md border border-slate-300 px-3 py-2'
+          className='rounded-md border border-control-border bg-surface px-3 py-2'
           {...register('title')}
         />
         {errors.title && (
-          <p id={`${formId}-title-error`} className='text-sm text-red-700'>
+          <p id={`${formId}-title-error`} className='text-small text-error'>
             {errors.title.message}
           </p>
         )}
@@ -55,11 +55,11 @@ const PostForm: FC<PostFormProps> = ({ onSubmit, onCancel, isPending }) => {
           rows={4}
           aria-invalid={errors.body ? true : undefined}
           aria-describedby={errors.body ? `${formId}-body-error` : undefined}
-          className='rounded-md border border-slate-300 px-3 py-2'
+          className='rounded-md border border-control-border bg-surface px-3 py-2'
           {...register('body')}
         />
         {errors.body && (
-          <p id={`${formId}-body-error`} className='text-sm text-red-700'>
+          <p id={`${formId}-body-error`} className='text-small text-error'>
             {errors.body.message}
           </p>
         )}
@@ -73,11 +73,11 @@ const PostForm: FC<PostFormProps> = ({ onSubmit, onCancel, isPending }) => {
           id={`${formId}-authorId`}
           aria-invalid={errors.authorId ? true : undefined}
           aria-describedby={errors.authorId ? `${formId}-authorId-error` : undefined}
-          className='rounded-md border border-slate-300 px-3 py-2'
+          className='rounded-md border border-control-border bg-surface px-3 py-2'
           {...register('authorId')}
         />
         {errors.authorId && (
-          <p id={`${formId}-authorId-error`} className='text-sm text-red-700'>
+          <p id={`${formId}-authorId-error`} className='text-small text-error'>
             {errors.authorId.message}
           </p>
         )}
@@ -87,7 +87,7 @@ const PostForm: FC<PostFormProps> = ({ onSubmit, onCancel, isPending }) => {
         <button
           type='submit'
           disabled={isPending}
-          className='rounded-md bg-sky-600 px-4 py-2 text-white hover:bg-sky-700 disabled:opacity-50'
+          className='rounded-md bg-primary px-4 py-2 text-on-primary hover:bg-primary-hover disabled:opacity-50'
         >
           Crear post
         </button>
@@ -95,7 +95,7 @@ const PostForm: FC<PostFormProps> = ({ onSubmit, onCancel, isPending }) => {
           type='button'
           disabled={isPending}
           onClick={onCancel}
-          className='rounded-md border border-slate-300 px-4 py-2 hover:bg-slate-100 disabled:opacity-50'
+          className='rounded-md border border-control-border px-4 py-2 hover:bg-surface-muted disabled:opacity-50'
         >
           Cancelar
         </button>
