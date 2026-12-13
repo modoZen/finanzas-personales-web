@@ -4,8 +4,9 @@ La versión final de cada pantalla. El diseño completo, interactivo, está en e
 Design «Yupana» (ver «Referencias» al final). Los nombres entre corchetes son los tableros del
 lienzo.
 
-En escritorio, menú arriba con **Inicio · Análisis** y botón «Registrar movimiento». En el celular,
-barra inferior con **Inicio · + · Análisis**.
+En escritorio, menú arriba con **Inicio · Análisis**; el botón «Registrar movimiento» va en el
+contenido de Inicio, junto al mes, no en el menú. En el celular, barra inferior con **Inicio · + ·
+Análisis**.
 
 ## Inicio
 

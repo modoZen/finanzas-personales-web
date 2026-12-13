@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FC } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderWithRouter } from '@/shared/test-utils/render-with-router';
+import { renderWithRouterAndQuery } from '@/shared/test-utils/render-with-router-and-query';
 import App from '../App';
 
 const moduleState = vi.hoisted(() => ({ shouldThrow: false }));
@@ -32,7 +32,7 @@ describe('App', () => {
 
   // Must run first: lazy caches the module after its first load, so later tests never see the fallback.
   it('shows the spinner while the module loads and the module afterwards', async () => {
-    renderWithRouter(<App />, { route: '/example' });
+    renderWithRouterAndQuery(<App />, { route: '/example' });
 
     expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
     expect(screen.getByRole('banner')).toBeInTheDocument();
@@ -41,12 +41,12 @@ describe('App', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
-  it('shows the app name and the navigation in the header', async () => {
-    renderWithRouter(<App />, { route: '/example' });
+  it('shows the brand and the navigation in the header', async () => {
+    renderWithRouterAndQuery(<App />, { route: '/example' });
 
     const header = screen.getByRole('banner');
 
-    expect(within(header).getByText('Finanzas personales')).toBeInTheDocument();
+    expect(within(header).getByText('Yupana')).toBeInTheDocument();
     expect(
       within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', {
         name: 'Ejemplo',
@@ -56,14 +56,14 @@ describe('App', () => {
   });
 
   it('redirects the root to the initial module', async () => {
-    renderWithRouter(<App />, { route: '/' });
+    renderWithRouterAndQuery(<App />, { route: '/' });
 
     expect(await screen.findByText('Example module')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ejemplo' })).toHaveAttribute('aria-current', 'page');
   });
 
   it('shows the not found page with the header and the navigation on an unknown route', () => {
-    renderWithRouter(<App />, { route: '/no-existe' });
+    renderWithRouterAndQuery(<App />, { route: '/no-existe' });
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Página no encontrada' }),
@@ -78,7 +78,7 @@ describe('App', () => {
   describe('in development, the gallery module', () => {
     // Must run first in this block: lazy caches the module after its first load.
     it('shows the spinner while it loads, with the header visible, and the module afterwards', async () => {
-      renderWithRouter(<App />, { route: '/gallery' });
+      renderWithRouterAndQuery(<App />, { route: '/gallery' });
 
       expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
       expect(screen.getByRole('banner')).toBeInTheDocument();
@@ -88,7 +88,7 @@ describe('App', () => {
     });
 
     it('adds a link to the navigation that marks the gallery as the current page', async () => {
-      renderWithRouter(<App />, { route: '/gallery' });
+      renderWithRouterAndQuery(<App />, { route: '/gallery' });
 
       const link = within(screen.getByRole('navigation', { name: 'Principal' })).getByRole('link', {
         name: 'Galería',
@@ -100,7 +100,7 @@ describe('App', () => {
     });
 
     it('does not mark the gallery link as current on another module', async () => {
-      renderWithRouter(<App />, { route: '/example' });
+      renderWithRouterAndQuery(<App />, { route: '/example' });
 
       expect(screen.getByRole('link', { name: 'Galería' })).not.toHaveAttribute('aria-current');
       await screen.findByText('Example module');
@@ -114,7 +114,7 @@ describe('App', () => {
 
     it('shows the fallback with the header and the navigation still visible', async () => {
       moduleState.shouldThrow = true;
-      renderWithRouter(<App />, { route: '/example' });
+      renderWithRouterAndQuery(<App />, { route: '/example' });
 
       expect(await screen.findByRole('alert')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Recargar página' })).toBeInTheDocument();
@@ -126,7 +126,7 @@ describe('App', () => {
     it('removes the fallback when a header link leads to another route', async () => {
       const user = userEvent.setup();
       moduleState.shouldThrow = true;
-      renderWithRouter(<App />, { route: '/example/detalle' });
+      renderWithRouterAndQuery(<App />, { route: '/example/detalle' });
       expect(await screen.findByRole('alert')).toBeInTheDocument();
 
       moduleState.shouldThrow = false;
@@ -139,7 +139,7 @@ describe('App', () => {
     it('keeps the fallback when a header link leads to the current route', async () => {
       const user = userEvent.setup();
       moduleState.shouldThrow = true;
-      renderWithRouter(<App />, { route: '/example' });
+      renderWithRouterAndQuery(<App />, { route: '/example' });
       expect(await screen.findByRole('alert')).toBeInTheDocument();
 
       moduleState.shouldThrow = false;

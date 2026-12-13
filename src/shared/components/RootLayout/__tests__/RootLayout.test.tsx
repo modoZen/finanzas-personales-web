@@ -1,48 +1,103 @@
-import { screen, within } from '@testing-library/react';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import type { FC, ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
-import { renderWithRouter } from '../../../test-utils/render-with-router';
+import { renderWithRouterAndQuery } from '../../../test-utils/render-with-router-and-query';
 import RootLayout, { type NavItem } from '../RootLayout';
 
 const navItems: NavItem[] = [
-  { label: 'Ejemplo', to: '/example' },
-  { label: 'Otro', to: '/otro' },
+  { label: 'Ejemplo', to: '/example', icon: 'home' },
+  { label: 'Otro', to: '/otro', icon: 'chart' },
 ];
 
-const renderLayout = (route = '/example') =>
-  renderWithRouter(
-    <RootLayout appName='Finanzas personales' navItems={navItems}>
-      <p>Contenido</p>
-    </RootLayout>,
-    { route },
+const Query: FC<{ queryFn: () => Promise<string> }> = ({ queryFn }) => {
+  const { data } = useQuery({ queryKey: ['layout-test'], queryFn });
+
+  return <p>{data ?? 'Contenido'}</p>;
+};
+
+const Mutation: FC = () => {
+  const { mutate } = useMutation({ mutationFn: () => new Promise<void>(() => {}) });
+
+  return (
+    <button type='button' onClick={() => mutate()}>
+      Enviar
+    </button>
   );
+};
+
+const renderLayout = ({
+  route = '/example',
+  children = <p>Contenido</p>,
+}: { route?: string; children?: ReactNode } = {}) =>
+  renderWithRouterAndQuery(<RootLayout navItems={navItems}>{children}</RootLayout>, { route });
 
 describe('RootLayout', () => {
-  it('shows the app name in the header', () => {
+  it('shows the brand in the header, with the tagline for wide screens', () => {
     renderLayout();
 
-    expect(within(screen.getByRole('banner')).getByText('Finanzas personales')).toBeInTheDocument();
+    const header = within(screen.getByRole('banner'));
+
+    expect(header.getByText('Yupana')).toBeInTheDocument();
+    expect(header.getByText('finanzas personales')).toHaveClass('hidden', 'md:inline');
   });
 
-  it('renders one link per nav item inside a named navigation', () => {
+  it('renders each nav item once, with its icon, inside a named navigation', () => {
     renderLayout();
 
-    const nav = screen.getByRole('navigation', { name: 'Principal' });
+    const nav = within(screen.getByRole('navigation', { name: 'Principal' }));
+    const links = nav.getAllByRole('link');
 
-    expect(within(nav).getByRole('link', { name: 'Ejemplo' })).toHaveAttribute('href', '/example');
-    expect(within(nav).getByRole('link', { name: 'Otro' })).toHaveAttribute('href', '/otro');
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/example', '/otro']);
+    expect(nav.getByRole('link', { name: 'Ejemplo' })).toBeInTheDocument();
+    expect(nav.getByRole('link', { name: 'Otro' })).toBeInTheDocument();
+    for (const link of links) {
+      expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    }
   });
 
   it('marks only the link of the active route as the current page', () => {
-    renderLayout('/example');
+    renderLayout();
 
     expect(screen.getByRole('link', { name: 'Ejemplo' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('link', { name: 'Otro' })).not.toHaveAttribute('aria-current');
   });
 
-  it('renders the children below the header', () => {
+  it('renders the children outside the header', () => {
     renderLayout();
 
     expect(within(screen.getByRole('main')).getByText('Contenido')).toBeInTheDocument();
     expect(within(screen.getByRole('banner')).queryByText('Contenido')).not.toBeInTheDocument();
+  });
+
+  it('shows the loading bar while a query is in flight and removes it afterwards', async () => {
+    let resolve: (value: string) => void = () => {};
+    const promise = new Promise<string>((done) => {
+      resolve = done;
+    });
+    renderLayout({ children: <Query queryFn={() => promise} /> });
+
+    expect(await screen.findByRole('progressbar', { name: 'Cargando' })).toBeInTheDocument();
+
+    resolve('Listo');
+
+    await waitFor(() => expect(screen.queryByRole('progressbar')).not.toBeInTheDocument());
+    expect(screen.getByText('Listo')).toBeInTheDocument();
+  });
+
+  it('shows the loading bar while a mutation is in flight', async () => {
+    const user = userEvent.setup();
+    renderLayout({ children: <Mutation /> });
+
+    await user.click(screen.getByRole('button', { name: 'Enviar' }));
+
+    expect(await screen.findByRole('progressbar', { name: 'Cargando' })).toBeInTheDocument();
+  });
+
+  it('shows no loading bar without activity', () => {
+    renderLayout();
+
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
   });
 });

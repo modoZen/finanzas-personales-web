@@ -97,7 +97,13 @@ app/<modulo>/
     `lazy` dentro de una condición `import.meta.env.DEV` escrita tal cual, y su ruta y su enlace de
     navegación repiten esa misma condición: así el bundler elimina el `import()` en producción y
     `/gallery` cae en la página de no encontrada. La rama de producción no se prueba con Vitest
-    (corre con `DEV` activo); se comprueba contra el build.
+    (corre con `DEV` activo); se comprueba contra el build. `RootLayout` es el marco de todas las
+    rutas: el header con el `Logo` y un solo `<nav>` que desde `md` (768 px) va en el header y por
+    debajo es una barra fija abajo, de 76 px (`main` y el `scroll-padding` de `<html>` en
+    `index.html` reservan ese alto). Cada elemento de `navItems` declara su ícono. También muestra
+    `LoadingBar` mientras `useIsFetching` o `useIsMutating` no sean cero: `shared/` puede usar
+    TanStack Query porque no es conocimiento del negocio (regla 9), y los tests que montan
+    `RootLayout` necesitan su provider.
 16. Las rutas base viven en `src/routes.ts` (`appRoutes`, absolutas); las del módulo, en su
     `*.routes.ts` (`exampleRoutes`, relativas: el módulo no sabe dónde está montado). Los enlaces
     del módulo se construyen con `generatePath` a partir de esas constantes.

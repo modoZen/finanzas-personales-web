@@ -17,15 +17,17 @@ const GalleryRouter = import.meta.env.DEV
   : undefined;
 
 const navItems: NavItem[] = [
-  { label: 'Ejemplo', to: appRoutes.example },
-  ...(import.meta.env.DEV ? [{ label: 'Galería', to: appRoutes.gallery }] : []),
+  { label: 'Ejemplo', to: appRoutes.example, icon: 'home' },
+  ...(import.meta.env.DEV
+    ? [{ label: 'Galería', to: appRoutes.gallery, icon: 'chart' as const }]
+    : []),
 ];
 
 const App: FC = () => {
   const { pathname } = useLocation();
 
   return (
-    <RootLayout appName='Finanzas personales' navItems={navItems}>
+    <RootLayout navItems={navItems}>
       <ErrorBoundary FallbackComponent={ErrorFallback} resetKeys={[pathname]}>
         <Suspense fallback={<Spinner />}>
           <Routes>
