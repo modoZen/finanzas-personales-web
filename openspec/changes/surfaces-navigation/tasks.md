@@ -7,7 +7,7 @@
 
 ## 2. Layout
 
-- [x] 2.1 En `RootLayout`, reemplazar `appName` por `<Logo tagline='desktop' />`, agregar `icon` a `NavItem` y dar al `<nav>` las dos disposiciones de design.md, con foco visible y subrayado del actual en `forced-colors`; pasar en `App` `home` a «Ejemplo» y `chart` a «Galería»; agregar `max-md:scroll-pb-19` a `<html>`. Verificación: `RootLayout.test.tsx` (marca, un solo enlace por elemento, ícono, `aria-current`) y `App.test.tsx` con «Yupana» pasan, y `npm run build` compila.
+- [x] 2.1 En `RootLayout`, reemplazar `appName` por `<Logo tagline='desktop' />`, agregar `icon` a `NavItem` y dar al `<nav>` las dos disposiciones de design.md, con foco visible y subrayado del actual en `forced-colors`; pasar en `App` `home` a «Ejemplo» y `chart` a «Galería»; agregar `max-md:scroll-pb-23` a `<html>` desde un efecto de `RootLayout` mientras esté montado. Verificación: `RootLayout.test.tsx` (marca, un solo enlace por elemento, ícono, `aria-current`, clase en `<html>` al montar y sin ella al desmontar) y `App.test.tsx` con «Yupana» pasan, y `npm run build` compila.
 - [x] 2.2 Mostrar `LoadingBar` fija arriba en `RootLayout` según `useIsFetching` y `useIsMutating`. Verificación: tests de `RootLayout` con una consulta pendiente, un envío pendiente y sin actividad, usando `renderWithRouterAndQuery`; `App.test.tsx` usa el mismo helper y pasa.
 - [x] 2.3 Actualizar la regla 15 de `docs/architecture.md` (qué contiene `RootLayout`, el corte `md` y la barra de carga) y la sección de navegación de `docs/product/pantallas.md` («Registrar movimiento» va en el contenido de Inicio, no en el menú). Verificación: leer ambos textos contra `RootLayout.tsx` y el tablero `InicioEscritorio`.
 
@@ -21,5 +21,5 @@
 
 ## 4. Verificación integrada
 
-- [ ] 4.1 Ejecutar `npm run lint`, `npm run format:check`, `npm run test:coverage` y `npm run build`, y comprobar que el build de producción no contiene la galería. Verificación: los cuatro terminan sin errores y buscar «Galería de componentes» en `dist/` no da resultados.
-- [ ] 4.2 Comprobar en el Chromium instalado, a 320, 767, 768 y 1280 px: posición de la navegación y de la leyenda, sin desplazamiento horizontal nuevo por el marco, final del contenido y foco con teclado por encima de la barra, barra de carga con la red lenta, enlace actual en alto contraste y aspecto de `/example` y `/gallery`. Verificación: capturas en el scratchpad y resultado informado punto por punto, incluido lo que no se pudo comprobar.
+- [x] 4.1 Ejecutar `npm run lint`, `npm run format:check`, `npm run test:coverage` y `npm run build`, y comprobar que el build de producción no contiene la galería. Verificación: los cuatro terminan sin errores y buscar «Galería de componentes» en `dist/` no da resultados.
+- [x] 4.2 Comprobar en el Chromium instalado, a 320, 767, 768 y 1280 px: posición de la navegación y de la leyenda, sin desplazamiento horizontal nuevo por el marco, final del contenido y foco con teclado por encima de la barra, barra de carga con la red lenta, enlace actual en alto contraste y aspecto de `/example` y `/gallery`. Verificación: capturas en el scratchpad y resultado informado punto por punto, incluido lo que no se pudo comprobar.

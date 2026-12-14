@@ -42,7 +42,7 @@ Ninguna.
 
 - `src/shared/components/`: `RootLayout`, `Logo`, `Icon` y sus tests. `RootLayout` pasa a depender de
   TanStack Query, así que sus tests y los de `App` necesitan ese provider.
-- `src/App.tsx`, `src/index.css`, `index.html` (una clase), `src/app/example/` (clases) y
+- `src/App.tsx`, `src/index.css`, `src/app/example/` (clases) y
   `src/app/gallery/`.
 - `docs/architecture.md` y `docs/product/pantallas.md`.
 - Sin dependencias nuevas.

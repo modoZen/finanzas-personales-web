@@ -40,9 +40,20 @@ la fila del header. El ícono se oculta desde `md`.
 
 ### Espacio para la barra
 
-La barra mide 76 px (`h-19`), como en el lienzo. `main` suma ese alto a su relleno inferior, y `<html>`
-en `index.html` lleva `max-md:scroll-pb-19` para que un control enfocado no quede debajo.
+La barra mide 76 px (`h-19`), como en el lienzo. `main` la despeja con su relleno inferior (`pb-23`:
+la barra más 16 px). `RootLayout` agrega `max-md:scroll-pb-23`, igual a ese relleno, a
+`document.documentElement` en un efecto al montarse y la quita al desmontarse, para que un control
+enfocado y su anillo no queden debajo.
 
+- **En `<html>`,** porque `scroll-padding` solo actúa en el elemento que hace scroll. El espacio existe
+  solo mientras existe la barra, y vive junto a ella.
+- **La clase va como string literal,** para que Tailwind la genere.
+- **Con `scroll-pb-19`, el alto justo de la barra, no alcanza:** el control queda pegado a ella, su
+  anillo de 4 px se esconde debajo y el selector segmentado queda además tapado en parte.
+- **Alternativa, clase fija en `index.html`:** ata a todas las pantallas, también a las que no lleven
+  barra.
+- **Alternativa, variante `has-[…]` en `<html>`:** sigue en `index.html` y depende de un selector sobre
+  el marcado del layout.
 - **Alternativa, barra `sticky`:** exige sacar el `<nav>` del header o reordenar con grid.
 - **Alternativa, regla en `index.css`:** sería CSS global, que la regla 23 manda a `styles/`.
 
