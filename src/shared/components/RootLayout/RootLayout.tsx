@@ -1,5 +1,5 @@
 import { useIsFetching, useIsMutating } from '@tanstack/react-query';
-import type { FC, ReactNode } from 'react';
+import { useEffect, type FC, type ReactNode } from 'react';
 import { NavLink } from 'react-router';
 import Icon, { type IconName } from '../Icon/Icon';
 import LoadingBar from '../LoadingBar/LoadingBar';
@@ -16,12 +16,23 @@ interface RootLayoutProps {
   children: ReactNode;
 }
 
+// Equal to the bottom padding of <main>, so the fixed nav never hides the focused control.
+const scrollPaddingClass = 'max-md:scroll-pb-23';
+
 const linkClasses =
   'flex h-full flex-col items-center justify-center gap-0.5 text-small focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary md:h-11 md:rounded-pill md:px-5 md:text-caption md:focus-visible:outline-offset-2';
 
 const RootLayout: FC<RootLayoutProps> = ({ navItems, children }) => {
   const fetching = useIsFetching();
   const mutating = useIsMutating();
+
+  // Scroll padding only works on the element that scrolls, which is <html>, outside this tree.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add(scrollPaddingClass);
+
+    return () => root.classList.remove(scrollPaddingClass);
+  }, []);
 
   return (
     <div className='min-h-dvh bg-bg text-ink'>

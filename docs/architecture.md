@@ -99,8 +99,9 @@ app/<modulo>/
     `/gallery` cae en la página de no encontrada. La rama de producción no se prueba con Vitest
     (corre con `DEV` activo); se comprueba contra el build. `RootLayout` es el marco de todas las
     rutas: el header con el `Logo` y un solo `<nav>` que desde `md` (768 px) va en el header y por
-    debajo es una barra fija abajo, de 76 px (`main` y el `scroll-padding` de `<html>` en
-    `index.html` reservan ese alto). Cada elemento de `navItems` declara su ícono. También muestra
+    debajo es una barra fija abajo, de 76 px. En celular, mientras está montado, agrega a `<html>`
+    un `scroll-padding` inferior igual al relleno inferior de `main`, para que ni el contenido ni el
+    foco queden bajo la barra. Cada elemento de `navItems` declara su ícono. También muestra
     `LoadingBar` mientras `useIsFetching` o `useIsMutating` no sean cero: `shared/` puede usar
     TanStack Query porque no es conocimiento del negocio (regla 9), y los tests que montan
     `RootLayout` necesitan su provider.

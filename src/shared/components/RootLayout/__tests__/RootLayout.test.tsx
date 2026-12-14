@@ -71,6 +71,16 @@ describe('RootLayout', () => {
     expect(within(screen.getByRole('banner')).queryByText('Contenido')).not.toBeInTheDocument();
   });
 
+  it('reserves the scroll padding of the bottom bar on <html> only while mounted', () => {
+    const { unmount } = renderLayout();
+
+    expect(document.documentElement).toHaveClass('max-md:scroll-pb-23');
+
+    unmount();
+
+    expect(document.documentElement).not.toHaveClass('max-md:scroll-pb-23');
+  });
+
   it('shows the loading bar while a query is in flight and removes it afterwards', async () => {
     let resolve: (value: string) => void = () => {};
     const promise = new Promise<string>((done) => {
