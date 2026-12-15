@@ -162,8 +162,9 @@ reemplazan en las clases del componente:
 - `text-heading` en el título, con peso alto como el resto de títulos del DS.
 - **Alto contraste:** en `forced-colors` la ventana lleva siempre un borde, porque ahí la sombra
   desaparece y sin él la ventana se confundiría con el fondo. Usa los colores del sistema de la
-  excepción de la regla 23 (`CanvasText`). Se revisa en Chromium que la ventana, la capa y el botón de
-  cerrar se distingan.
+  excepción de la regla 23 (`CanvasText`). Verificado en Chromium: el borde (1 px) y el botón de cerrar
+  se distinguen. La capa se nota poco en alto contraste; se acepta, porque el borde es lo que separa
+  la ventana del fondo.
 
 ### Scroll de la página: dos reglas globales
 
@@ -187,9 +188,11 @@ reemplazan en las clases del componente:
   reglas base de la plataforma, y `styles/` queda para un reset o una hoja extensa. Se descartaron
   `styles/` (tres líneas no justifican una carpeta) y un efecto con contador en `Modal` (más código
   para lo que el CSS declara solo).
-- **Por verificar:** si `::backdrop` cubre la franja del gutter o deja ver una tira con el fondo de la
-  página (Playwright lanza Chromium con `--hide-scrollbars`: hay que quitar ese argumento); y que en
-  iOS Safari `overflow: hidden` en `html` bloquee el scroll. Esto último no se puede comprobar aquí.
+- **Verificado en Chromium con barras visibles** (Playwright lanza Chromium con `--hide-scrollbars`:
+  hubo que quitar ese argumento): la página no se desplaza, el contenido no se mueve al abrir y cerrar
+  (`main` conserva su posición) y la capa no cubre la franja del gutter (ver el riesgo asumido). **Sin
+  verificar:** que en iOS Safari `overflow: hidden` en `html` bloquee el scroll; no se puede comprobar
+  aquí.
 
 ### Stub de jsdom en `setup-tests.ts`
 
@@ -255,9 +258,13 @@ crea (regla 3).
   doble `Escape`; plan B con el evento `close` (ver su sección).
 - **[El gesto atrás de Android cierra el diálogo y deja `Modal` montado]** → `onCancel` con
   `preventDefault()` y `onClose`; el mismo plan B; pendiente de verificar en un Android real.
-- **[`::backdrop` no cubre el gutter]** → Se mira en una captura en Chromium con barras visibles. Si
-  deja una tira, se evalúa pintar la franja del `html` con el fondo del overlay mientras hay un
-  diálogo abierto, o aceptarla.
+- **[`::backdrop` no cubre el gutter]** → **Riesgo asumido.** Con barras clásicas (solo escritorio en
+  Windows y Linux), la franja de la barra (15 px) queda sin oscurecer, con el fondo de la página: el
+  `<dialog>` se centra en el viewport sin el gutter (en Chromium, un desvío de −7 px respecto de la
+  ventana completa). En macOS y en celulares las barras son superpuestas y no hay franja. Arreglarlo
+  exige componer la capa sobre el fondo de `html` mientras haya un diálogo abierto, y no compensa. Se
+  verificó la geometría; no hay captura, porque Playwright no incluye las barras en las suyas.
+- **[En alto contraste la capa se nota poco]** → Aceptado: el borde de la ventana la separa del fondo.
 - **[Safari en iOS no bloquea el scroll con `overflow: hidden`]** → No verificable aquí; queda dicho
   en la verificación como pendiente en celular real.
 - **[El stub oculta una diferencia con el navegador]** → Es mínimo y condicional; lo que no simula
