@@ -18,7 +18,9 @@ Reglas de código y estilo que no son de carpetas ni archivos (esas viven en `ar
      el punto más cercano a ella que el test no prueba: las páginas y los hooks, el proxy; el proxy,
      el wrapper de `fetch`; el wrapper, `fetch`. Lo demás se ejecuta de verdad (los hooks, la caché
      de consultas y los mappers), y tampoco se sustituyen los componentes puros de `shared/`, que
-     son deterministas y ya tienen su propio test.
+     son deterministas y ya tienen su propio test. Lo que jsdom no implementa (hoy `showModal()` y
+     `close()` de `<dialog>`) lo rellena `setup-tests.ts` con su comportamiento mínimo: no es un
+     mock, porque no sustituye una frontera, y no se restaura entre tests.
    - **Niveles**: un test por componente, página, hook, proxy, mapper y utilidad; las páginas y los
      hooks se prueban con los providers que necesiten (router y Query, con los helpers de
      `shared/test-utils/`) y el proxy sustituido; el router de un módulo solo comprueba que enruta,

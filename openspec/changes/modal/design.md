@@ -116,9 +116,11 @@ con CSS. `showModal()` enfoca el primer elemento enfocable, que así es el prime
   `preventDefault()` del `keydown` el navegador no emite `cancel`.
 - **Capa, opcional con `closeOnBackdrop`:** el `<dialog>` va sin padding y el contenido en un `div`
   interno que lo llena, de modo que un clic sobre la capa tiene como destino el propio `<dialog>`. El
-  cierre solo cuenta si el `mousedown` y el `click` caen ambos en el `<dialog>`: una ref guarda dónde
-  empezó la pulsación. Seleccionar texto dentro y soltar fuera no cierra, porque el `mousedown` cae en
-  el contenido.
+  cierre solo cuenta si el `mousedown` y el `mouseup` caen ambos en el `<dialog>` (y el `click` también):
+  dos refs guardan dónde empezó y dónde terminó la pulsación. Si no, el `click` de una pulsación que
+  empieza y termina en elementos distintos tiene como destino su ancestro común, que puede ser el
+  propio `<dialog>`. Seleccionar texto dentro y soltar fuera no cierra, porque el `mousedown` cae en el
+  contenido, y pulsar en la capa y soltar dentro tampoco, porque el `mouseup` cae en el contenido.
 - **Apagado por defecto:** el formulario no lo activa, para no perder lo escrito. Lo activan las
   confirmaciones.
 - **Botón de cerrar:** un `IconButton` con el ícono `close` y la etiqueta «Cerrar».

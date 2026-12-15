@@ -135,9 +135,11 @@ mappers/__tests__/transaction.mapper.test.ts
     punto: `.routes.ts`, `.proxy.ts`, `.mapper.ts`, `.schema.ts`, `.mock.ts`. Los archivos de
     `domain/` y `utils/` (incluidas sus subcarpetas) van sin sufijo. Las carpetas que no son de un
     componente ni de un hook van en `kebab-case`, salvo `__tests__/`.
-19. El setup global de Vitest es `src/setup-tests.ts`. Los helpers de test reutilizables viven en
-    `test-utils/`: en `shared/test-utils/` los que no necesitan nada de la app (respetan la regla 9)
-    y en `core/test-utils/` los que necesitan providers de la app.
+19. El setup global de Vitest es `src/setup-tests.ts`: además de la limpieza entre tests, es el
+    lugar de los rellenos de las APIs que jsdom no implementa (`<dialog>`), definidos solo si
+    faltan. Los helpers de test reutilizables viven en `test-utils/`: en `shared/test-utils/` los
+    que no necesitan nada de la app (respetan la regla 9) y en `core/test-utils/` los que necesitan
+    providers de la app.
 
 ### Mantenimiento
 
