@@ -89,6 +89,12 @@ puede depender de TanStack Query porque no es conocimiento del negocio (regla 9)
 - El `Spinner` del `Suspense` y el de cada página se mantienen: son la espera de una página sin datos.
   En una primera carga se verán la barra y el `Spinner` a la vez.
 
+En `forced-colors` el riel y el segmento se pintaban del color de la página y la barra no se veía. El
+segmento lleva `forced-colors:bg-[Highlight]`, un color del sistema, que la regla 23 permite ahí. El
+riel queda sin pintar.
+
+Los enlaces inactivos llevan `hover:text-primary`.
+
 ### `navItems` declara su ícono
 
 `NavItem.icon` es obligatorio, de tipo `IconName`. `home` y `chart` copian los trazos del lienzo con el
