@@ -14,9 +14,9 @@
 
 ## 3. Galería
 
-- [ ] 3.1 Crear `src/app/gallery/components/ModalDemo/ModalDemo.tsx`: un botón que abre un `Modal` con contenido y pie de ejemplo, con `useState`, y la prop `closeOnBackdrop?`. Verificación: `ModalDemo.test.tsx` comprueba que el botón abre el modal, que el botón de cerrar lo cierra, que con `closeOnBackdrop` tocar la capa lo cierra y sin ella no.
-- [ ] 3.2 Añadir a `GalleryPage` la sección «Modal» con dos `ModalDemo` (normal y con `closeOnBackdrop`), con encabezado y región como las demás. Verificación: `GalleryPage.test.tsx` cubre la sección, sus dos botones y la lista de secciones del spec, y pasa.
-- [ ] 3.3 Actualizar `docs/architecture.md`: la descripción de `app/gallery/` (gana `components/` con `ModalDemo` y la excepción a «solo JSX»). Verificación: leer el texto contra el árbol de `src/app/gallery/`.
+- [x] 3.1 Crear `src/app/gallery/components/ModalDemo/ModalDemo.tsx`: un botón que abre un `Modal` con contenido y pie de ejemplo, con `useState`, y la prop `closeOnBackdrop?`. Verificación: `ModalDemo.test.tsx` comprueba que el botón abre el modal, que el botón de cerrar lo cierra, que con `closeOnBackdrop` tocar la capa lo cierra y sin ella no.
+- [x] 3.2 Añadir a `GalleryPage` la sección «Modal» con dos `ModalDemo` (normal y con `closeOnBackdrop`), con encabezado y región como las demás. Verificación: `GalleryPage.test.tsx` cubre la sección, sus dos botones y la lista de secciones del spec, y pasa.
+- [x] 3.3 Actualizar `docs/architecture.md`: la descripción de `app/gallery/` (gana `components/` con `ModalDemo` y la excepción a «solo JSX»). Verificación: leer el texto contra el árbol de `src/app/gallery/`.
 
 ## 4. Verificación integrada
 

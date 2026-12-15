@@ -62,10 +62,11 @@ describe('GalleryPage', () => {
       'AmountField',
       'SelectField',
       'SegmentedControl',
+      'Modal',
     ]) {
       expect(region(name)).toBeInTheDocument();
     }
-    expect(screen.getAllByRole('region')).toHaveLength(15);
+    expect(screen.getAllByRole('region')).toHaveLength(16);
   });
 
   describe('tokens section', () => {
@@ -249,6 +250,17 @@ describe('GalleryPage', () => {
     for (const radio of disabled.getAllByRole('radio')) {
       expect(radio).toBeDisabled();
     }
+  });
+
+  it('shows the modal section with a button for each variant', () => {
+    const region = renderGallery();
+
+    const section = within(region('Modal'));
+
+    expect(section.getByRole('button', { name: 'Abrir modal' })).toBeInTheDocument();
+    expect(
+      section.getByRole('button', { name: 'Abrir con cierre por la capa' }),
+    ).toBeInTheDocument();
   });
 
   it('shows the page failure notice with its reload button', () => {

@@ -41,6 +41,7 @@ Ver proposal.md. Además:
 - Mover el foco cuando el disparador desaparece al desmontarse (la confirmación que reemplaza al
   formulario): se decide en el explore de Inicio.
 - Un hook en `shared/hooks/` o en `core/`: ver «Lógica dentro y fuera».
+- Deshabilitar el botón de cerrar mientras se guarda: ver «Open Questions».
 
 ## Decisions
 
@@ -270,3 +271,13 @@ crea (regla 3).
 Aditivo: ningún código existente cambia de comportamiento. Las reglas globales de `index.css` afectan a
 toda la página (`scrollbar-gutter`), así que se revisa el layout en Chromium con barras visibles antes
 de cerrar. Para deshacerlo, se revierte el commit del grupo.
+
+## Open Questions
+
+- **El botón de cerrar mientras se guarda.** `Modal` no sabe de peticiones: la página ignora
+  `onClose` mientras guarda, pero la X sigue viéndose activa sin hacer nada (el pie lo arma la
+  página, y deshabilita «Cancelar» ella misma, como pide el DS). Queda fuera de este change. El
+  primer consumidor que guarde dentro del modal (el formulario, o una confirmación como eliminar o
+  saldo inicial, lo que llegue primero) suma una prop booleana opcional para deshabilitar la X,
+  con su spec y su test. `Modal` sigue sin saber de peticiones: solo recibe el booleano, y `Escape`
+  y el gesto atrás siguen llegando a `onClose`, que la página ignora.

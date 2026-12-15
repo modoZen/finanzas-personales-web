@@ -27,9 +27,12 @@ src/
 y se borra, junto con su entrada en `routes.ts`, al crear el primer módulo real.
 
 `app/gallery/` es un módulo permanente que solo existe en desarrollo: una galería con los tokens y
-los componentes compartidos con sus variantes y estados. Es el módulo mínimo (regla 5): su router y
-una sola página, `GalleryPage`, escrita solo con JSX. No lleva `gallery.routes.ts` porque solo tiene
-la ruta `index` (regla 3). Cada change que crea componentes añade su sección a la página.
+los componentes compartidos con sus variantes y estados. Su router y una sola página, `GalleryPage`,
+escrita solo con JSX. No lleva `gallery.routes.ts` porque solo tiene la ruta `index` (regla 3). Cada
+change que crea componentes añade su sección a la página. La excepción a «solo JSX» es lo que no se
+puede mostrar a la vez ni sin estado, como el `Modal`, que necesita un botón que lo abra: vive en
+`components/` del módulo (`ModalDemo`, un solo componente usado dos veces) y la página solo lo
+monta.
 
 ## Catálogo de un módulo
 

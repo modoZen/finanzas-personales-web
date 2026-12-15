@@ -13,6 +13,7 @@ import SelectField from '@/shared/components/SelectField/SelectField';
 import TextField from '@/shared/components/TextField/TextField';
 import LoadingBar from '@/shared/components/LoadingBar/LoadingBar';
 import Spinner from '@/shared/components/Spinner/Spinner';
+import ModalDemo from '../../components/ModalDemo/ModalDemo';
 
 // Classes are written out in full: Tailwind only generates the ones it finds as literal text.
 const colorTokens = [
@@ -346,6 +347,14 @@ const GalleryPage: FC = () => (
         options={longOptions}
         defaultValue='debt-payment'
       />
+    </section>
+
+    <section aria-labelledby='gallery-modal' className='flex max-w-sm flex-col items-start gap-4'>
+      <h2 id='gallery-modal' className='text-heading'>
+        Modal
+      </h2>
+      <ModalDemo />
+      <ModalDemo closeOnBackdrop />
     </section>
   </div>
 );
