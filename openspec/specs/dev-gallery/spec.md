@@ -61,7 +61,7 @@ La galería SHALL tener una sección por cada componente compartido que ya exist
 
 #### Scenario: Variantes de la marca
 - **WHEN** el usuario abre la galería
-- **THEN** la sección de la marca muestra la marca completa, con leyenda y solo el símbolo
+- **THEN** la sección de la marca muestra la marca completa, con leyenda, con leyenda solo en pantallas anchas y solo el símbolo
 
 #### Scenario: Estados de los campos
 - **WHEN** el usuario abre la galería
