@@ -56,7 +56,7 @@ const RootLayout: FC<RootLayoutProps> = ({ navItems, children }) => {
                       `${linkClasses} ${
                         isActive
                           ? 'font-bold text-primary md:bg-surface md:shadow-raised forced-colors:underline'
-                          : 'text-ink-muted md:font-semibold'
+                          : 'text-ink-muted hover:text-primary md:font-semibold'
                       }`
                     }
                   >

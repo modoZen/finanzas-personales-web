@@ -39,4 +39,12 @@ describe('LoadingBar', () => {
       'motion-reduce:opacity-60',
     );
   });
+
+  it('paints the segment with a system color in high contrast', () => {
+    render(<LoadingBar />);
+
+    expect(screen.getByRole('progressbar').firstElementChild).toHaveClass(
+      'forced-colors:bg-[Highlight]',
+    );
+  });
 });

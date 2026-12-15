@@ -1,9 +1,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { screen, waitFor, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FC, ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 import { renderWithRouterAndQuery } from '../../../test-utils/render-with-router-and-query';
+import Icon, { type IconName } from '../../Icon/Icon';
 import RootLayout, { type NavItem } from '../RootLayout';
 
 const navItems: NavItem[] = [
@@ -33,6 +34,9 @@ const renderLayout = ({
 }: { route?: string; children?: ReactNode } = {}) =>
   renderWithRouterAndQuery(<RootLayout navItems={navItems}>{children}</RootLayout>, { route });
 
+const iconShape = (name: IconName) =>
+  render(<Icon name={name} />).container.querySelector('svg')?.innerHTML;
+
 describe('RootLayout', () => {
   it('shows the brand in the header, with the tagline for wide screens', () => {
     renderLayout();
@@ -52,9 +56,10 @@ describe('RootLayout', () => {
     expect(links.map((link) => link.getAttribute('href'))).toEqual(['/example', '/otro']);
     expect(nav.getByRole('link', { name: 'Ejemplo' })).toBeInTheDocument();
     expect(nav.getByRole('link', { name: 'Otro' })).toBeInTheDocument();
-    for (const link of links) {
-      expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
-    }
+    expect(links.map((link) => link.querySelector('svg')?.innerHTML)).toEqual([
+      iconShape('home'),
+      iconShape('chart'),
+    ]);
   });
 
   it('marks only the link of the active route as the current page', () => {

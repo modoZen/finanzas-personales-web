@@ -18,7 +18,7 @@ const LoadingBar: FC<LoadingBarProps> = ({ active = true, label = 'Cargando' }) 
     >
       <div
         aria-hidden='true'
-        className='absolute inset-y-0 left-0 w-[35%] animate-loading-slide rounded-sm bg-primary motion-reduce:w-full motion-reduce:animate-none motion-reduce:opacity-60'
+        className='absolute inset-y-0 left-0 w-[35%] animate-loading-slide rounded-sm bg-primary motion-reduce:w-full motion-reduce:animate-none motion-reduce:opacity-60 forced-colors:bg-[Highlight]'
       />
     </div>
   );
