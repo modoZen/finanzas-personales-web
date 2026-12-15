@@ -80,3 +80,15 @@
     }
   }
 }
+
+/* The page does not scroll while a modal dialog is open. The scrollbar gutter is always reserved so
+   hiding the scrollbar does not shift the content. */
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}

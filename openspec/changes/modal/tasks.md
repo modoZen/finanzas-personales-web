@@ -8,9 +8,9 @@
 
 ## 2. Estilos y scroll
 
-- [ ] 2.1 Dar a `Modal` el reset y el aspecto de design.md: `m-auto`, `w-full max-w-120`, alto máximo con margen de 16 px, `bg-surface text-ink rounded-xl shadow-modal`, `open:flex flex-col`, cabecera, cuerpo con scroll y pie con el relleno del DS, `backdrop:bg-overlay`, botón de cerrar arriba a la derecha, y un borde visible en `forced-colors`. Verificación: `npm run build` compila, y el CSS de `dist/` contiene `m-auto`, `open:flex` y `backdrop:bg-overlay` (las variantes van escapadas). El aspecto se comprueba en 4.2.
-- [ ] 2.2 Añadir a `src/index.css`, bajo `@layer base`, `html { scrollbar-gutter: stable; }` y `html:has(dialog[open]) { overflow: hidden; }`. Verificación: `npm run build` compila y el CSS de `dist/` contiene ambas reglas. El comportamiento se comprueba en 4.2.
-- [ ] 2.3 Actualizar la regla 23 de `docs/architecture.md`: `index.css` admite las pocas reglas base de la plataforma (`@layer base`), y `styles/` queda para un reset o una hoja extensa. Verificación: el texto coincide con `src/index.css`.
+- [x] 2.1 Dar a `Modal` el reset y el aspecto de design.md: `m-auto`, `w-full max-w-120`, alto máximo con margen de 16 px, `bg-surface text-ink rounded-xl shadow-modal`, `open:flex flex-col`, cabecera, cuerpo con scroll y pie con el relleno del DS, `backdrop:bg-overlay`, botón de cerrar arriba a la derecha, y un borde visible en `forced-colors`. Verificación: `npm run build` compila, y el CSS de `dist/` contiene `m-auto`, `open:flex` y `backdrop:bg-overlay` (las variantes van escapadas). El aspecto se comprueba en 4.2.
+- [x] 2.2 Añadir a `src/index.css`, bajo `@layer base`, `html { scrollbar-gutter: stable; }` y `html:has(dialog[open]) { overflow: hidden; }`. Verificación: `npm run build` compila y el CSS de `dist/` contiene ambas reglas. El comportamiento se comprueba en 4.2.
+- [x] 2.3 Actualizar la regla 23 de `docs/architecture.md`: `index.css` admite las pocas reglas base de la plataforma (`@layer base`), y `styles/` queda para un reset o una hoja extensa. Verificación: el texto coincide con `src/index.css`.
 
 ## 3. Galería
 

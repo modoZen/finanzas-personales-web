@@ -19,7 +19,7 @@ src/
   routes.ts   rutas base de cada módulo
   App.tsx     rutas raíz: layout, Suspense y módulos cargados con lazy
   main.tsx    punto de entrada; monta los providers: QueryClientProvider y BrowserRouter
-  index.css   estilos globales: la fuente y los tokens de diseño (`@theme`)
+  index.css   estilos globales: la fuente, los tokens de diseño (`@theme`) y reglas base (`@layer base`)
   setup-tests.ts   setup global de Vitest
 ```
 
@@ -173,9 +173,11 @@ mappers/__tests__/transaction.mapper.test.ts
     tienen token. El espaciado es la escala nativa de Tailwind. Las animaciones de componente son
     tokens más: se declaran en `@theme` como `--animate-*`, con su `@keyframes` dentro del mismo
     bloque (`animate-loading-slide`). Son opcionales, porque Tailwind solo emite su CSS si alguien
-    usa la utilidad. `styles/` queda para el CSS global que se aplica sin que nadie lo pida (un
-    reset, estilos base): si aparece, se separa en `styles/` con su propio change, que actualiza
-    este documento.
+    usa la utilidad. `index.css` admite también las pocas reglas base de la plataforma, bajo
+    `@layer base` (hoy: `scrollbar-gutter` y el bloqueo del scroll mientras hay un `<dialog>`
+    abierto). `styles/` queda para un reset o una hoja extensa de CSS global que se aplica sin que
+    nadie lo pida: si aparece, se separa en `styles/` con su propio change, que actualiza este
+    documento.
 
 ## Decisiones abiertas
 

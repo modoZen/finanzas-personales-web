@@ -18,6 +18,15 @@ interface ModalProps {
   closeOnBackdrop?: boolean;
 }
 
+// The browser centers a <dialog> with `margin: auto` and sizes it with its own maximums, but the
+// Tailwind preflight resets the margin, hence `m-auto`. `open:flex` and not `flex`: a plain `flex`
+// would override the `display: none` of a closed dialog. The border only shows in forced colors,
+// where the shadow disappears.
+const dialogClasses =
+  'm-auto w-[calc(100%-2rem)] max-w-120 max-h-[calc(100dvh-2rem)] flex-col overflow-hidden ' +
+  'rounded-xl bg-surface text-ink shadow-modal open:flex backdrop:bg-overlay ' +
+  'forced-colors:border forced-colors:border-[CanvasText]';
+
 const Modal: FC<ModalProps> = ({ title, onClose, children, footer, closeOnBackdrop = false }) => {
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -77,12 +86,25 @@ const Modal: FC<ModalProps> = ({ title, onClose, children, footer, closeOnBackdr
       onMouseDown={handleMouseDown}
       onMouseUp={handleMouseUp}
       onClick={handleClick}
+      className={dialogClasses}
     >
-      <div>
-        <h2 id={titleId}>{title}</h2>
-        <div>{children}</div>
-        {footer && <footer>{footer}</footer>}
-        <IconButton icon='close' label='Cerrar' onClick={onClose} />
+      <div className='relative flex min-h-0 flex-1 flex-col'>
+        <header className='px-6 pt-4 pr-18 pb-2'>
+          <h2 id={titleId} className='flex min-h-11 items-center text-heading'>
+            {title}
+          </h2>
+        </header>
+        <div className='flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-6 pt-2 pb-4'>
+          {children}
+        </div>
+        {footer && <footer className='flex justify-end gap-2 px-6 pt-4 pb-6'>{footer}</footer>}
+        {/* Last in the DOM so the initial focus lands on the body; placed top right with CSS. */}
+        <IconButton
+          icon='close'
+          label='Cerrar'
+          onClick={onClose}
+          className='absolute top-4 right-4'
+        />
       </div>
     </dialog>
   );

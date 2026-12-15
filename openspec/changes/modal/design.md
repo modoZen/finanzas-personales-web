@@ -151,8 +151,8 @@ montado. El gesto atrás de Android tiene el mismo riesgo por el camino del `can
 El navegador y el preflight de Tailwind dejan al `<dialog>` sin centrar y con medidas propias. Se
 reemplazan en las clases del componente:
 
-- `m-auto` (el preflight borra el margen automático) con `w-full max-w-120` (480 px) y un alto máximo
-  de `100dvh` menos el margen de 16 px por lado, en lugar del `calc(100% - 6px - 2em)` del navegador.
+- `m-auto` (el preflight borra el margen automático) con `w-[calc(100%-2rem)] max-w-120` (480 px, y
+  16 px de margen a cada lado en pantallas angostas) y un alto máximo de `100dvh` menos esos 32 px, en lugar del `calc(100% - 6px - 2em)` del navegador.
 - `bg-surface text-ink rounded-xl shadow-modal`, en lugar de `Canvas` y `CanvasText`.
 - `open:flex flex-col` y no `flex` a secas: `flex` pisaría el `display: none` del diálogo cerrado.
 - Sin padding en el `<dialog>`; el relleno va en la cabecera, el cuerpo y el pie (`px-6`, como el DS).
