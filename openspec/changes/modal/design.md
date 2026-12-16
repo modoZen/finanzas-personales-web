@@ -41,7 +41,8 @@ Ver proposal.md. Además:
 - Mover el foco cuando el disparador desaparece al desmontarse (la confirmación que reemplaza al
   formulario): se decide en el explore de Inicio.
 - Un hook en `shared/hooks/` o en `core/`: ver «Lógica dentro y fuera».
-- Deshabilitar el botón de cerrar mientras se guarda: ver «Open Questions».
+- Deshabilitar u ocultar el botón de cerrar, e ignorar `Escape` ya consumido por un control hijo: ver
+  «Open Questions».
 
 ## Decisions
 
@@ -141,6 +142,10 @@ montado. El gesto atrás de Android tiene el mismo riesgo por el camino del `can
   `preventDefault()` y `onClose`, para que el navegador no cierre el diálogo por su cuenta.
 - **Verificación, tarea del apply:** probar el doble `Escape` sin interacción entre medias, con el
   `Modal` real y con `onClose` ignorado.
+- **Cobertura:** el doble `Escape` no tiene test automático. Lo cubre la verificación manual de la
+  tarea 4.3, hecha en Chromium con el `Modal` real. En jsdom un test no reproduce el riesgo, porque
+  jsdom no emula el cierre nativo del navegador: uno que pulse `Escape` dos veces solo comprobaría el
+  `preventDefault()`, que el test de un solo `Escape` ya cubre.
 - **Pendiente en dispositivo real:** el botón o gesto atrás de Chrome para Android no se puede
   comprobar aquí, igual que el bloqueo del scroll en iOS. Queda dicho en la verificación.
 - **Plan B, solo si lo anterior no alcanza (cubre los dos caminos):** escuchar el evento `close` y, si
@@ -288,3 +293,12 @@ de cerrar. Para deshacerlo, se revierte el commit del grupo.
   saldo inicial, lo que llegue primero) suma una prop booleana opcional para deshabilitar la X,
   con su spec y su test. `Modal` sigue sin saber de peticiones: solo recibe el booleano, y `Escape`
   y el gesto atrás siguen llegando a `onClose`, que la página ignora.
+- **Ocultar el botón de cerrar.** Una prop booleana opcional que oculte la X, probablemente con
+  `ConfirmDialog`, donde «Cancelar» o «Volver» la hacen redundante. Queda fuera de este change y
+  entra con ese primer consumidor, con su spec y su test. `Escape` y el gesto atrás siguen
+  funcionando sin la X, y siguen llegando a `onClose`.
+- **`Escape` ya consumido por un control hijo.** `handleKeyDown` pide el cierre con cualquier
+  `Escape` que burbujee hasta el `<dialog>`. Cuando entre el primer control hijo que use `Escape` para
+  lo suyo (un combobox, un menú) o una composición con IME, se ignora el evento si
+  `event.defaultPrevented` o `event.nativeEvent.isComposing`, con su test. Hoy ningún consumidor lo
+  provoca.
