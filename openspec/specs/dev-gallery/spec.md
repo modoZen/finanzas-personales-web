@@ -41,11 +41,11 @@ La galería SHALL mostrar en una sección propia los colores, los estilos de tex
 - **THEN** la sección de tokens muestra una muestra por cada radio y por cada sombra, con su nombre
 
 ### Requirement: La galería muestra los componentes compartidos con sus estados
-La galería SHALL tener una sección por cada componente compartido que ya exista, identificada con un encabezado, con sus variantes y estados visibles a la vez y sin pedir datos a ningún servidor.
+La galería SHALL tener una sección por cada componente compartido que ya exista, identificada con un encabezado, con sus variantes y estados visibles a la vez y sin pedir datos a ningún servidor. La excepción es la ventana modal, que se muestra con un botón que la abre.
 
 #### Scenario: Una sección por componente
 - **WHEN** el usuario abre la galería
-- **THEN** hay una sección con encabezado para la marca, los íconos, el botón, el botón de ícono, el botón flotante, el indicador de carga, la barra de carga, el estado vacío, el aviso de error, el aviso de fallo de página, el campo de texto, el campo de monto, el campo de selección y el selector segmentado
+- **THEN** hay una sección con encabezado para la marca, los íconos, el botón, el botón de ícono, el botón flotante, el indicador de carga, la barra de carga, el estado vacío, el aviso de error, el aviso de fallo de página, el campo de texto, el campo de monto, el campo de selección, el selector segmentado y la ventana modal
 
 #### Scenario: Íconos disponibles
 - **WHEN** el usuario abre la galería
@@ -70,6 +70,10 @@ La galería SHALL tener una sección por cada componente compartido que ya exist
 #### Scenario: Estados del selector segmentado
 - **WHEN** el usuario abre la galería
 - **THEN** la sección del selector segmentado lo muestra con una opción elegida y deshabilitado
+
+#### Scenario: Ventana modal
+- **WHEN** el usuario abre la galería
+- **THEN** la sección de la ventana modal muestra dos botones que la abren, uno con la ventana normal y otro con el cierre al tocar la capa activado, y cada ventana se cierra con su botón de cerrar
 
 #### Scenario: Sin peticiones de red
 - **WHEN** el usuario abre la galería
